@@ -19,6 +19,9 @@
   --s2: #eb6834;
   --up: #c4321f;
   --down: #1f7a3a;
+  --edi: #2a78d6;
+  --gla: #eb6834;
+  --abz: #00b894;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -34,6 +37,9 @@
     --s2: #d95926;
     --up: #ef6b5b;
     --down: #4fbf6f;
+    --edi: #3987e5;
+    --gla: #d95926;
+    --abz: #00a888;
   }
 }
 :root[data-theme="dark"] {
@@ -41,6 +47,7 @@
   --bg: #121211; --surface: #1a1a19; --border: #2e2d2b; --grid: #262624;
   --text: #f0efec; --text-2: #c3c2b7; --text-3: #8d8b84;
   --s1: #3987e5; --s2: #d95926; --up: #ef6b5b; --down: #4fbf6f;
+  --edi: #3987e5; --gla: #d95926; --abz: #00a888;
 }
 * { box-sizing: border-box; }
 body {
@@ -77,11 +84,14 @@ p { margin: 0 0 12px; }
 .hero .num { font-size: 34px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .hero .note { font-size: 13px; color: var(--text-3); }
 .takeaway { margin: 14px 0 0; }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--text-2); margin: 8px 0 4px; }
-.legend span::before {
-  content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
-  margin-right: 6px; vertical-align: -1px; background: var(--c);
+.legend { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 8px; }
+.legend button {
+  font: inherit; font-size: 14px; color: var(--text-3);
+  padding: 4px 10px; border-radius: 999px; border: 1px dashed var(--border); background: none; cursor: pointer;
 }
+.legend button[aria-pressed="true"] { color: var(--text); border: 1px solid var(--border); background: var(--bg); }
+.legend button[aria-pressed="false"] .key { opacity: .35; }
+.key { display: inline-block; vertical-align: 1px; margin-right: 6px; }
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart text { fill: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; }
@@ -96,7 +106,6 @@ th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--grid
 th { font-weight: 600; font-size: 13px; color: var(--text-2); }
 td.r, th.r { text-align: right; }
 td .range { display: block; font-size: 12px; color: var(--text-3); }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
 .up { color: var(--up); } .down { color: var(--down); }
 a, a:visited { color: var(--s1); }
 details summary { cursor: pointer; color: var(--text-2); font-size: 15px; }
@@ -133,7 +142,7 @@ li { margin-bottom: 6px; }
 
   <section class="card">
     <h2>Typical fare by how far ahead you book</h2>
-    <p class="muted">The middle (median) cheapest one-way fare on the day, for each week before departure. Hover or tap for the figures.</p>
+    <p class="muted">The middle (median) cheapest one-way fare on the day, for each week before departure. Solid lines leave Sumburgh, dashed lines fly into it. Tap a route below to add or remove it; hover or tap the chart for the figures.</p>
     <div class="legend" id="legend"></div>
     <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
   </section>
@@ -232,18 +241,25 @@ function readings(fares) {
   return out;
 }
 
-function directions() {
-  return [
-    { o: "LSI", d: route, label: `Sumburgh → ${NAMES[route]}`, short: `LSI → ${route}`, color: "var(--s1)" },
-    { o: route, d: "LSI", label: `${NAMES[route]} → Sumburgh`, short: `${route} → LSI`, color: "var(--s2)" },
-  ];
+// Colour is the route, the line style is the direction: solid from Sumburgh, dashed into it.
+function dir(o, d) {
+  const port = o === "LSI" ? d : o;
+  return {
+    o, d, id: `${o}-${d}`, inbound: d === "LSI", color: `var(--${port.toLowerCase()})`,
+    label: `${NAMES[o]} → ${NAMES[d]}`, short: `${o} → ${d}`,
+  };
 }
+const ALL_DIRS = ["EDI", "GLA", "ABZ"].flatMap(p => [dir("LSI", p), dir(p, "LSI")]);
+const directions = () => [dir("LSI", route), dir(route, "LSI")];
+const key = d => `<svg class="key" width="18" height="8" aria-hidden="true"><line x1="1" x2="17" y1="4" y2="4" stroke="${d.color}" stroke-width="2.5"${d.inbound ? ' stroke-dasharray="4 3"' : ""}/></svg>`;
+let shown = new Set(directions().map(d => d.id));
 
 function render() {
   const all = obs[fareKind];
-  const dirs = directions().map(x => ({ ...x, pts: all.filter(r => r.o === x.o && r.d === x.d) }));
+  const withPts = x => ({ ...x, pts: all.filter(r => r.o === x.o && r.d === x.d) });
+  const dirs = directions().map(withPts);
   renderHeroes(dirs);
-  renderChart(dirs);
+  renderChart(ALL_DIRS.filter(d => shown.has(d.id)).map(withPts));
   renderWindows(dirs);
   renderDow(dirs);
 }
@@ -254,9 +270,9 @@ function renderHeroes(dirs) {
   const tiles = [], jumps = [];
   for (const d of dirs) {
     const far = median(inWin(d.pts, 90, 330)), late = median(inWin(d.pts, 0, 6));
-    tiles.push(`<div class="hero"><div class="label"><span class="dot" style="background:${d.color}"></span>${d.short}, 3+ months ahead</div>
+    tiles.push(`<div class="hero"><div class="label">${key(d)}${d.short}, 3+ months ahead</div>
       <div class="num">${far ? gbp(far) : "–"}</div><div class="note">typical cheapest fare</div></div>`);
-    tiles.push(`<div class="hero"><div class="label">${d.short}, final week</div>
+    tiles.push(`<div class="hero"><div class="label">${key(d)}${d.short}, final week</div>
       <div class="num">${late ? gbp(late) : "–"}</div><div class="note">${far && late ? `${Math.round((late / far - 1) * 100)}% more than booking early` : ""}</div></div>`);
     // Where the biggest single step between neighbouring windows falls.
     const meds = WINDOWS.map(([a, b, l]) => ({ l, m: median(inWin(d.pts, a, b)) })).filter(w => w.m);
@@ -277,8 +293,15 @@ function renderHeroes(dirs) {
 function renderChart(dirs) {
   const el = document.getElementById("chart"), tip = document.getElementById("tip");
   el.querySelector("svg")?.remove();
-  document.getElementById("legend").innerHTML =
-    dirs.map(d => `<span style="--c:${d.color}">${d.label}</span>`).join("");
+  const legend = document.getElementById("legend");
+  legend.innerHTML = ALL_DIRS.map(d =>
+    `<button data-dir="${d.id}" aria-pressed="${shown.has(d.id)}" title="${d.label}">${key(d)}${d.short}</button>`).join("");
+  legend.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const on = shown.has(b.dataset.dir);
+    if (on && shown.size === 1) return; // keep at least one line on the chart
+    on ? shown.delete(b.dataset.dir) : shown.add(b.dataset.dir);
+    render();
+  }));
 
   const series = dirs.map(d => {
     const byWeek = new Map();
@@ -314,8 +337,9 @@ function renderChart(dirs) {
 
   const r = W < 500 ? 2.6 : 3.2;
   const marks = series.map(s =>
-    `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" points="${s.weeks.map(p => `${x(p.w)},${y(p.m)}`).join(" ")}"/>` +
-    s.weeks.map(p => `<circle cx="${x(p.w)}" cy="${y(p.m)}" r="${r}" fill="${s.color}" stroke="var(--surface)" stroke-width="1.5"/>`).join("")
+    `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round"${s.inbound ? ' stroke-dasharray="5 4"' : ""} points="${s.weeks.map(p => `${x(p.w)},${y(p.m)}`).join(" ")}"/>` +
+    // Markers only for a pair of lines; with more they hide the dashes.
+    (series.length > 2 ? "" : s.weeks.map(p => `<circle cx="${x(p.w)}" cy="${y(p.m)}" r="${r}" fill="${s.color}" stroke="var(--surface)" stroke-width="1.5"/>`).join(""))
   ).join("");
 
   el.insertAdjacentHTML("afterbegin",
@@ -332,7 +356,7 @@ function renderChart(dirs) {
     xh.setAttribute("x1", x(w)); xh.setAttribute("x2", x(w)); xh.style.display = "";
     const when = w === 0 ? "Final week" : `${w}–${w + 1} weeks ahead`;
     tip.innerHTML = `<strong>${when}</strong><br>` +
-      rows.map(z => `<span class="dot" style="background:${z.s.color}"></span>${z.s.short} ${gbp(z.p.m)}`).join("<br>");
+      rows.map(z => `${key(z.s)}${z.s.short} ${gbp(z.p.m)}`).join("<br>");
     const left = x(w) * (b.width / W);
     tip.style.left = Math.min(Math.max(left, 80), b.width - 80) + "px";
     tip.style.top = Math.min(...rows.map(z => y(z.p.m))) * (b.height / H) + "px";
@@ -353,7 +377,7 @@ function renderWindows(dirs) {
     return `${gbp(median(xs))}<span class="range">${Math.round(q1) === Math.round(q3) ? "" : `${gbp(q1)}–${gbp(q3)}`}</span>`;
   };
   document.getElementById("windows").innerHTML =
-    `<tr><th>Booking ahead</th>${dirs.map(d => `<th class="r"><span class="dot" style="background:${d.color}"></span>${d.short}</th>`).join("")}</tr>` +
+    `<tr><th>Booking ahead</th>${dirs.map(d => `<th class="r">${key(d)}${d.short}</th>`).join("")}</tr>` +
     WINDOWS.map(([a, b, l]) => `<tr><td>${l}</td>${dirs.map(d => `<td class="r">${cell(d.pts, a, b)}</td>`).join("")}</tr>`).join("");
 }
 
@@ -369,13 +393,14 @@ function renderDow(dirs) {
     return r === Math.min(...vs) ? "down" : r === Math.max(...vs) ? "up" : "";
   };
   document.getElementById("dow").innerHTML =
-    `<tr><th>Day</th>${dirs.map(d => `<th class="r"><span class="dot" style="background:${d.color}"></span>${d.short}</th>`).join("")}</tr>` +
+    `<tr><th>Day</th>${dirs.map(d => `<th class="r">${key(d)}${d.short}</th>`).join("")}</tr>` +
     DAYS.map((day, i) => `<tr><td>${day}</td>${meds.map(row =>
       `<td class="r ${row[i] != null ? cls(row, row[i]) : ""}">${row[i] != null ? gbp(row[i]) : "–"}</td>`).join("")}</tr>`).join("");
 }
 
 document.querySelectorAll(".tabs button[data-route]").forEach(b => b.addEventListener("click", () => {
   route = b.dataset.route;
+  shown = new Set(directions().map(d => d.id));
   document.querySelectorAll(".tabs button[data-route]").forEach(x => x.setAttribute("aria-pressed", x === b));
   render();
 }));
