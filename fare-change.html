@@ -65,6 +65,33 @@ header { display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px;
 .callout b { color: var(--warn); }
 .said { padding: 16px 18px; border-radius: 6px; background: var(--surface); border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
 .said li { margin-bottom: 4px; }
+.tag.no { background: var(--no-wash); color: var(--no); }
+.tag.plain { background: var(--rule); color: var(--ink-2); }
+.resp { display: flex; flex-direction: column; gap: 12px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.pair blockquote { margin: 0; padding: 16px 18px; font-size: 15px; border-left: 3px solid var(--track); min-width: 0; }
+.pair .note { padding: 16px 18px; font-size: 15px; background: var(--bg); color: var(--ink-2); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+.dv-t { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.dv-sub { font-size: 14px; color: var(--ink-2); margin-top: -8px; }
+.split { display: flex; height: 14px; border-radius: 3px; overflow: hidden; gap: 2px; }
+.split span { display: block; height: 100%; }
+.dv-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--ink-2); }
+.dv-key b { font: 600 14px/1 var(--f-data); color: var(--ink); margin-right: 4px; }
+.dv-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.dv { display: grid; grid-template-columns: repeat(11, 1fr); gap: 0 6px; margin-top: 6px; }
+.dv .m { display: grid; grid-template-rows: 124px 100px auto; min-width: 0; }
+.dv .up, .dv .dn { display: flex; flex-direction: column; align-items: stretch; }
+.dv .up { justify-content: flex-end; border-bottom: 1px solid var(--ink-2); }
+.dv .dn { justify-content: flex-start; }
+.dv .bar-u, .dv .bar-d, .dv .v { flex: none; }
+.dv .bar-u, .dv .bar-d { width: 100%; }
+.dv .bar-u { background: var(--no); border-radius: 3px 3px 0 0; }
+.dv .bar-d { background: var(--accent); border-radius: 0 0 3px 3px; }
+.dv .v { font: 500 11px/1 var(--f-data); color: var(--ink-2); text-align: center; padding: 3px 0; }
+.dv .lab { font: 400 11px/1.3 var(--f-data); color: var(--muted); text-align: center; padding-top: 4px; white-space: nowrap; }
+.dv .lab em { display: block; font-style: normal; color: var(--ink-2); }
+@media (max-width: 520px) { .dv { gap: 0 3px; } .dv .v { font-size: 10px; } .dv .lab { font-size: 10px; } }
 
 /* Charts */
 .chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 12px; display: flex; flex-direction: column; gap: 14px; }
@@ -169,9 +196,33 @@ footer { padding-top: 28px; border-top: 1px solid var(--rule); font-size: 13px; 
 <body>
 <div class="wrap">
 <header>
-  <p class="eyebrow">Briefing note · Data to 25 November 2026, 13:28 GMT</p>
+  <p class="eyebrow">Briefing note · Data to 25 November 2026, 13:28 GMT · Loganair's response added 1 December</p>
   <h1>Loganair cut its highest fares and raised its lowest</h1>
   <p class="dek">On 17 November Loganair announced lower fares for islanders booking at short notice. Its own fare calendar, read automatically since 10 October, shows that cut. It also shows something the announcement left out: the cheapest fare went up on every Sumburgh route at the same moment.</p>
+  <!-- Diverging columns: same flight dates, fare at 11:31 on 4 Nov vs 23:29 on 6 Nov, all six routes. Up = dearer, down = cheaper. 0.85px per date, same scale above and below. -->
+  <figure class="chart" style="margin: 8px 0 0;">
+    <p class="dv-t">957 flight dates got dearer and 720 got cheaper</p>
+    <p class="dv-sub">The same flight dates, before and after the change, on all six Sumburgh routes</p>
+    <div class="split" role="img" aria-label="Of 1,730 flight dates, 957 got dearer, 53 were unchanged and 720 got cheaper.">
+      <span style="width:55.32%; background: var(--no);"></span><span style="width:3.06%; background: var(--track);"></span><span style="width:41.62%; background: var(--accent);"></span>
+    </div>
+    <div class="dv-key"><span><i style="background: var(--no);"></i><b>957</b>dearer</span><span><i style="background: var(--track);"></i><b>53</b>unchanged</span><span><i style="background: var(--accent);"></i><b>720</b>cheaper</span><span style="margin-left:auto;"><b>−99p</b>average change per date</span></div>
+    <p class="cap" style="margin-top: 8px;">By month of flight: dates that got dearer above the line, cheaper below. The next two months mostly got cheaper; from January, every month but March mostly got dearer.</p>
+    <div class="dv" role="img" aria-label="By month of flight, dearer against cheaper dates: November 35 and 88, December 58 and 81, January 95 and 74, February 93 and 66, March 60 and 95, April 95 and 39, May 113 and 54, June 89 and 57, July 104 and 74, August 122 and 41, September 93 and 51.">
+      <div class="m"><div class="up"><span class="v">35</span><span class="bar-u" style="height:29.8px"></span></div><div class="dn"><span class="bar-d" style="height:74.8px"></span><span class="v">88</span></div><span class="lab">Nov<em>2026</em></span></div>
+      <div class="m"><div class="up"><span class="v">58</span><span class="bar-u" style="height:49.3px"></span></div><div class="dn"><span class="bar-d" style="height:68.8px"></span><span class="v">81</span></div><span class="lab">Dec</span></div>
+      <div class="m"><div class="up"><span class="v">95</span><span class="bar-u" style="height:80.8px"></span></div><div class="dn"><span class="bar-d" style="height:62.9px"></span><span class="v">74</span></div><span class="lab">Jan<em>2027</em></span></div>
+      <div class="m"><div class="up"><span class="v">93</span><span class="bar-u" style="height:79.0px"></span></div><div class="dn"><span class="bar-d" style="height:56.1px"></span><span class="v">66</span></div><span class="lab">Feb</span></div>
+      <div class="m"><div class="up"><span class="v">60</span><span class="bar-u" style="height:51.0px"></span></div><div class="dn"><span class="bar-d" style="height:80.8px"></span><span class="v">95</span></div><span class="lab">Mar</span></div>
+      <div class="m"><div class="up"><span class="v">95</span><span class="bar-u" style="height:80.8px"></span></div><div class="dn"><span class="bar-d" style="height:33.1px"></span><span class="v">39</span></div><span class="lab">Apr</span></div>
+      <div class="m"><div class="up"><span class="v">113</span><span class="bar-u" style="height:96.0px"></span></div><div class="dn"><span class="bar-d" style="height:45.9px"></span><span class="v">54</span></div><span class="lab">May</span></div>
+      <div class="m"><div class="up"><span class="v">89</span><span class="bar-u" style="height:75.6px"></span></div><div class="dn"><span class="bar-d" style="height:48.4px"></span><span class="v">57</span></div><span class="lab">Jun</span></div>
+      <div class="m"><div class="up"><span class="v">104</span><span class="bar-u" style="height:88.4px"></span></div><div class="dn"><span class="bar-d" style="height:62.9px"></span><span class="v">74</span></div><span class="lab">Jul</span></div>
+      <div class="m"><div class="up"><span class="v">122</span><span class="bar-u" style="height:103.7px"></span></div><div class="dn"><span class="bar-d" style="height:34.9px"></span><span class="v">41</span></div><span class="lab">Aug</span></div>
+      <div class="m"><div class="up"><span class="v">93</span><span class="bar-u" style="height:79.0px"></span></div><div class="dn"><span class="bar-d" style="height:43.4px"></span><span class="v">51</span></div><span class="lab">Sep</span></div>
+    </div>
+    <figcaption class="cap">Each date's cheapest one-way fare at 11:31 on 4 November against 23:29 on 6 November, for the 1,730 dates with a fare at both checks; November counts flights from the 7th. The rises were typically smaller than the cuts, £15 against £23, so the average change across all dates was a fall of 99p. That average isn't weighted by passengers or seats sold. See Finding 3.</figcaption>
+  </figure>
   <dl class="meta">
     <div><dt>Prepared by</dt><dd>James Stewart</dd></div>
     <div><dt>Period</dt><dd>10 Oct to 25 Nov 2026</dd></div>
@@ -189,7 +240,7 @@ footer { padding-top: 28px; border-top: 1px solid var(--rule); font-size: 13px; 
     <div class="point"><span class="n">4</span><p><span class="tag early">Mixed picture</span><strong>Aberdeen saw little of the cut.</strong> The highest fare there fell from about £354 to £290, but of 98 Aberdeen flight dates in the following 60 days, 78 got dearer, typically by £5 to £7.</p></div>
     <div class="point"><span class="n">5</span><p><span class="tag fact">Fact</span><strong>The new fares were on sale from 4 November,</strong> 13 days before the announcement. The cheapest fares did not change in any unusual way on or around 17 November.</p></div>
   </div>
-  <p class="callout"><b>Read before quoting.</b> Every figure is the cheapest one-way fare Loganair's website calendar showed for the whole day. It isn't the price of a particular flight, it hasn't been checked against the final checkout total, and it can't see Loganair's dearer Fly Flex and Fly Flex Plus tickets. Nothing here shows Loganair's statement to be wrong. The "Safe to say" section below gives wording that stays within what the data supports.</p>
+  <p class="callout"><b>Read before quoting.</b> Every figure is the cheapest one-way fare Loganair's website calendar showed for the whole day. It isn't the price of a particular flight, it hasn't been checked against the final checkout total, and it can't see Loganair's dearer Fly Flex and Fly Flex Plus tickets. Nothing here shows Loganair's announcement to be wrong. The "Safe to say" section below gives wording that stays within what the data supports. <a href="#response">Loganair's response</a> is quoted in full below, with notes.</p>
 </section>
 
 <section aria-labelledby="said">
@@ -203,6 +254,37 @@ footer { padding-top: 28px; border-top: 1px solid var(--rule); font-size: 13px; 
     </ul>
     <p>The chief executive, Luke Farajallah, was quoted as saying: "If you can plan your travel in advance, you'll still get our lowest fares."</p>
     <p>The report doesn't mention Aberdeen, and doesn't mention any change to the lowest fares.</p>
+  </div>
+</section>
+
+<section aria-labelledby="response">
+  <h2 id="response">Loganair's response</h2>
+  <p class="prose">Loganair gave this statement to Shetland News on 26 November, in response to the findings. It is quoted in full, with a note on each part.</p>
+  <div class="resp">
+    <div class="pair">
+      <blockquote>"Our changes were made to tackle the concern island communities raised with us most strongly: the very high cost of travelling at short notice. That is what our announcement focused on, and maximum Fly fares on these routes are now up to 23% lower."</blockquote>
+      <div class="note"><p><span class="tag fact">Matches the data</span></p><p>We measured the same cut. The highest fare on the Edinburgh and Glasgow routes fell from £384.99–£388.99 to £299.99, 22% to 23% lower. On Aberdeen it fell 18% (Finding 2).</p><p>The statement doesn't mention that the lowest fares rose in the same update (Finding 1).</p></div>
+    </div>
+    <div class="pair">
+      <blockquote>"All three fare products also stay on sale right up to departure, giving people more choice when they need to travel urgently."</blockquote>
+      <div class="note"><p><span class="tag plain">Can't check</span></p><p>The calendar shows only the cheapest fare for each day, so the data can't see whether Fly Flex and Fly Flex Plus stay on sale until departure.</p></div>
+    </div>
+    <div class="pair">
+      <blockquote>"Fares at every level, including entry-level fares, move over time. A snapshot of prices taken on a single day will never give an accurate picture of what passengers pay across the year."</blockquote>
+      <div class="note"><p><span class="tag no">Not a snapshot</span></p><p>The tracker read the whole calendar, every date up to 330 days ahead, 191 times between 10 October and 25 November. Each route's lowest fare was the same in all 75 checks from 20 October to 4 November. It changed in one update on 4 November, when 1,540 fares changed against a typical 16 (Finding 4).</p><p>On 25 November, three weeks later, none of the dates that had carried the old lowest fare and were still on sale was back at or below it. The before and after figures use named checks so anyone can reproduce them, and every check is in the published files.</p><p>We agree with the wider point: seven weeks isn't a year, and the data doesn't show what passengers pay. The briefing makes no claim about either.</p></div>
+    </div>
+    <div class="pair">
+      <blockquote>"Lowering the top-end fares has a real cost to Loganair. To cover that, it needs to carry more passengers and it is hoped these changes will encourage more people to fly."</blockquote>
+      <div class="note"><p><span class="tag early">Only Loganair knows</span></p><p>The lowest fares rose at the same time. Across 1,730 flight dates the average change was a fall of £1 (Finding 3), but that isn't weighted by seats sold. Whether the higher entry fares offset the lower top fares depends on how many seats sell at each price, which only Loganair has.</p></div>
+    </div>
+    <div class="pair">
+      <blockquote>"This is a first step, not the final one. Loganair has listened and acted and wants to work with other stakeholders, such as HIAL and the Scottish Government, to explore how this can be further expanded."</blockquote>
+      <div class="note"><p><span class="tag plain">No comment</span></p><p>Nothing in the data bears on this.</p></div>
+    </div>
+    <div class="pair">
+      <blockquote>"We'd welcome sight of the analysis. In particular, we'd like to know when the before and after fares were captured, and which fare products were compared, so we can look at the findings properly."</blockquote>
+      <div class="note"><p><span class="tag fact">Answered</span></p><p><b>When:</b> before is the check at 11:31 GMT on 4 November. After is 23:29 on 6 November for the same-date comparison, and 13:28 on 25 November for the lowest fare now on sale.</p><p><b>Which product:</b> the lowest one-way fare the calendar shows for each day, which we take to be the Fly fare. The 22% to 23% fall we measured in the highest fare matches Loganair's own figure for maximum Fly fares.</p><p>The full method, every check and the files are on the <a href="loganair-data.html">method and data page</a>.</p></div>
+    </div>
   </div>
 </section>
 
