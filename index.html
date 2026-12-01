@@ -99,6 +99,8 @@ a, a:visited { color: var(--s1); }
 details summary { cursor: pointer; color: var(--text-2); font-size: 15px; }
 ul { padding-left: 20px; margin: 0 0 12px; }
 li { margin-bottom: 6px; }
+ul.more { list-style: none; padding: 0; margin: 8px 0 0; }
+ul.more li:last-child { margin-bottom: 0; }
 @media (max-width: 480px) {
   h1 { font-size: 23px; }
   .hero .num { font-size: 28px; }
@@ -110,6 +112,15 @@ li { margin-bottom: 6px; }
 <main>
   <h1>Shetland fare watch</h1>
   <p class="sub">Loganair's cheapest available fare for every day over the next eleven months, checked a few times a day. Every price change gets logged, so over time this shows exactly when cheap fares disappear.</p>
+
+  <section class="card">
+    <h2>More from this data</h2>
+    <ul class="more">
+      <li><a href="when-to-book.html">When to book</a><span class="muted"> · how fares rise as the flight gets closer, and which days cost more</span></li>
+      <li><a href="fare-change.html">The November fare change</a><span class="muted"> · Loganair cut its highest fares and raised its lowest</span></li>
+      <li><a href="loganair-data.html">How the data is collected</a><span class="muted"> · method, checks and the data files</span></li>
+    </ul>
+  </section>
 
   <div class="tabs" role="group" aria-label="Route">
     <button data-route="EDIGLA" aria-pressed="true">Edinburgh or Glasgow</button>
