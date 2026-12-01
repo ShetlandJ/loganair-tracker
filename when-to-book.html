@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to Book</title>
+<meta name="description" content="How Loganair's cheapest fares from Sumburgh rise as the flight gets closer, and which days cost more.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --surface: #fcfcfb;
+  --border: #e3e1dc;
+  --grid: #ebe9e4;
+  --text: #0b0b0b;
+  --text-2: #52514e;
+  --text-3: #85837d;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --up: #c4321f;
+  --down: #1f7a3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211;
+    --surface: #1a1a19;
+    --border: #2e2d2b;
+    --grid: #262624;
+    --text: #f0efec;
+    --text-2: #c3c2b7;
+    --text-3: #8d8b84;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --up: #ef6b5b;
+    --down: #4fbf6f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --border: #2e2d2b; --grid: #262624;
+  --text: #f0efec; --text-2: #c3c2b7; --text-3: #8d8b84;
+  --s1: #3987e5; --s2: #d95926; --up: #ef6b5b; --down: #4fbf6f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 0 0 4px; }
+p { margin: 0 0 12px; }
+.sub { color: var(--text-2); margin-bottom: 20px; }
+.muted { color: var(--text-3); font-size: 14px; }
+.back { font-size: 14px; margin: 0 0 12px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 16px;
+  margin: 0 0 16px;
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.tabs button {
+  font: inherit; font-size: 15px;
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+  cursor: pointer;
+}
+.tabs button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.heroes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; margin-top: 12px; }
+.hero .label { font-size: 13px; color: var(--text-2); }
+.hero .num { font-size: 34px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hero .note { font-size: 13px; color: var(--text-3); }
+.takeaway { margin: 14px 0 0; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--text-2); margin: 8px 0 4px; }
+.legend span::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  margin-right: 6px; vertical-align: -1px; background: var(--c);
+}
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tip {
+  position: absolute; pointer-events: none; display: none;
+  background: var(--text); color: var(--bg);
+  font-size: 13px; line-height: 1.35; padding: 6px 9px; border-radius: 6px;
+  white-space: nowrap; transform: translate(-50%, calc(-100% - 10px));
+}
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--grid); }
+th { font-weight: 600; font-size: 13px; color: var(--text-2); }
+td.r, th.r { text-align: right; }
+td .range { display: block; font-size: 12px; color: var(--text-3); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.up { color: var(--up); } .down { color: var(--down); }
+a, a:visited { color: var(--s1); }
+details summary { cursor: pointer; color: var(--text-2); font-size: 15px; }
+ul { padding-left: 20px; margin: 0 0 12px; }
+li { margin-bottom: 6px; }
+@media (max-width: 480px) {
+  h1 { font-size: 23px; }
+  .hero .num { font-size: 28px; }
+  table { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="index.html">← Shetland fare watch</a></p>
+  <h1>When to book</h1>
+  <p class="sub">How Loganair's cheapest fare from Sumburgh rises as the flight gets closer, worked out from every date on sale, checked every day since Loganair's new fares took effect on 4 November.</p>
+
+  <div class="tabs" role="group" aria-label="Route">
+    <button data-route="EDI" aria-pressed="true">Edinburgh</button>
+    <button data-route="GLA" aria-pressed="false">Glasgow</button>
+    <button data-route="ABZ" aria-pressed="false">Aberdeen</button>
+  </div>
+  <div class="tabs" role="group" aria-label="Fare">
+    <button data-fare="full" aria-pressed="true">Full fare</button>
+    <button data-fare="ads" aria-pressed="false">Island resident (ADS)</button>
+  </div>
+
+  <section class="card">
+    <h2>The short version</h2>
+    <div class="heroes" id="heroes"></div>
+    <p class="takeaway" id="takeaway"></p>
+  </section>
+
+  <section class="card">
+    <h2>Typical fare by how far ahead you book</h2>
+    <p class="muted">The middle (median) cheapest one-way fare on the day, for each week before departure. Hover or tap for the figures.</p>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>By booking window</h2>
+    <p class="muted">Typical fare, with the range most days fell in underneath (the middle half).</p>
+    <table id="windows"></table>
+  </section>
+
+  <section class="card">
+    <h2>Which day you fly</h2>
+    <p class="muted" id="dow-note"></p>
+    <table id="dow"></table>
+  </section>
+
+  <section class="card">
+    <h2>How this is worked out</h2>
+    <p>Each day the tracker's last check records the cheapest fare on sale for every date up to 330 days ahead. Each of those is one reading: this fare, this many days before the flight. The figures here are the middle value of all the readings in each window, so one dear or cheap day doesn't swing them.</p>
+    <details>
+      <summary>Caveats</summary>
+      <ul style="margin-top:8px">
+        <li>It only uses checks from 5 November onwards, the first full day of Loganair's new fares. Before that the fares were set differently. <span id="span-note"></span></li>
+        <li>Season gets mixed in. The short-notice figures so far are all for November and December flights, Christmas included; the far-ahead ones are for next spring and summer. As more weeks are collected, each window will cover more of the year.</li>
+        <li>This is the cheapest fare on the day, not per flight. A particular flight can cost more.</li>
+        <li>It shows what was on sale, not what people paid, and it can't see how many seats were left at each price.</li>
+        <li>Prices are per person, one way. ADS fares are tracked separately, and some dates have a full fare on sale with no ADS fare.</li>
+      </ul>
+    </details>
+  </section>
+
+  <p class="muted" id="updated"></p>
+</main>
+
+<script>
+const REPO_RAW = "https://raw.githubusercontent.com/ShetlandJ/loganair-tracker/main/data/";
+const NAMES = { LSI: "Sumburgh", EDI: "Edinburgh", GLA: "Glasgow", ABZ: "Aberdeen" };
+// First full day of the fares Loganair introduced on 4 November 2026.
+const START = "2026-11-05";
+const WINDOWS = [
+  [0, 6, "Final week"], [7, 13, "1–2 weeks"], [14, 27, "2–4 weeks"], [28, 55, "1–2 months"],
+  [56, 89, "2–3 months"], [90, 179, "3–6 months"], [180, 330, "6+ months"],
+];
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+let route = "EDI", fareKind = "full";
+let runs = [], obs = { full: [], ads: [] }, spanDays = 0;
+
+function parseCSV(text) {
+  const [head, ...lines] = text.trim().split("\n");
+  const keys = head.split(",");
+  return lines.map(l => Object.fromEntries(l.split(",").map((v, i) => [keys[i], v])));
+}
+
+async function load(name) {
+  for (const base of [REPO_RAW, "data/"]) {
+    try {
+      const r = await fetch(base + name, { cache: "no-store" });
+      if (r.ok) return parseCSV(await r.text());
+    } catch (e) {}
+  }
+  return [];
+}
+
+const utcDay = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+const gbp = p => "£" + Math.round(p);
+const median = xs => quantile(xs, 0.5);
+function quantile(xs, q) {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b), i = (s.length - 1) * q, lo = Math.floor(i);
+  return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo);
+}
+
+// Replay the change log to each day's last check, and turn every date on sale into
+// one reading: { origin, dest, days before the flight, price, weekday of the flight }.
+function readings(fares) {
+  const daily = new Map();
+  for (const r of runs) if (r.snapshot_utc.slice(0, 10) >= START) daily.set(r.snapshot_utc.slice(0, 10), r.snapshot_utc);
+  const rows = [...fares].sort((a, b) => a.snapshot_utc.localeCompare(b.snapshot_utc));
+  const state = new Map(), out = [];
+  let i = 0;
+  for (const [day, cutoff] of daily) {
+    while (i < rows.length && rows[i].snapshot_utc <= cutoff) {
+      const r = rows[i++];
+      state.set(`${r.origin}|${r.dest}|${r.flight_date}`, r.price);
+    }
+    const d0 = utcDay(day);
+    for (const [k, p] of state) {
+      if (!p) continue;
+      const [o, d, fd] = k.split("|");
+      const fday = utcDay(fd), n = fday - d0;
+      if (n < 0) continue;
+      out.push({ o, d, n, price: +p, dow: (fday + 3) % 7 }); // 1 Jan 1970 was a Thursday; 0 = Monday
+    }
+  }
+  spanDays = daily.size;
+  return out;
+}
+
+function directions() {
+  return [
+    { o: "LSI", d: route, label: `Sumburgh → ${NAMES[route]}`, short: `LSI → ${route}`, color: "var(--s1)" },
+    { o: route, d: "LSI", label: `${NAMES[route]} → Sumburgh`, short: `${route} → LSI`, color: "var(--s2)" },
+  ];
+}
+
+function render() {
+  const all = obs[fareKind];
+  const dirs = directions().map(x => ({ ...x, pts: all.filter(r => r.o === x.o && r.d === x.d) }));
+  renderHeroes(dirs);
+  renderChart(dirs);
+  renderWindows(dirs);
+  renderDow(dirs);
+}
+
+const inWin = (pts, a, b) => pts.filter(p => p.n >= a && p.n <= b).map(p => p.price);
+
+function renderHeroes(dirs) {
+  const tiles = [], jumps = [];
+  for (const d of dirs) {
+    const far = median(inWin(d.pts, 90, 330)), late = median(inWin(d.pts, 0, 6));
+    tiles.push(`<div class="hero"><div class="label"><span class="dot" style="background:${d.color}"></span>${d.short}, 3+ months ahead</div>
+      <div class="num">${far ? gbp(far) : "–"}</div><div class="note">typical cheapest fare</div></div>`);
+    tiles.push(`<div class="hero"><div class="label">${d.short}, final week</div>
+      <div class="num">${late ? gbp(late) : "–"}</div><div class="note">${far && late ? `${Math.round((late / far - 1) * 100)}% more than booking early` : ""}</div></div>`);
+    // Where the biggest single step between neighbouring windows falls.
+    const meds = WINDOWS.map(([a, b, l]) => ({ l, m: median(inWin(d.pts, a, b)) })).filter(w => w.m);
+    let best = null;
+    for (let i = 1; i < meds.length; i++) {
+      const step = meds[i - 1].m - meds[i].m;
+      if (!best || step > best.step) best = { step, near: meds[i - 1], far: meds[i] };
+    }
+    if (best && best.step > 0) jumps.push({ d, ...best });
+  }
+  document.getElementById("heroes").innerHTML = tiles.join("");
+  const ahead = l => l === "Final week" ? "the final week" : `${l.toLowerCase()} ahead`;
+  document.getElementById("takeaway").innerHTML = jumps.map(j =>
+    `${j.d.label}: the biggest jump comes between booking <strong>${ahead(j.far.l)}</strong> and <strong>${ahead(j.near.l)}</strong>, ${gbp(j.far.m)} to ${gbp(j.near.m)}.`
+  ).join(" ");
+}
+
+function renderChart(dirs) {
+  const el = document.getElementById("chart"), tip = document.getElementById("tip");
+  el.querySelector("svg")?.remove();
+  document.getElementById("legend").innerHTML =
+    dirs.map(d => `<span style="--c:${d.color}">${d.label}</span>`).join("");
+
+  const series = dirs.map(d => {
+    const byWeek = new Map();
+    for (const p of d.pts) {
+      const w = Math.floor(p.n / 7);
+      if (!byWeek.has(w)) byWeek.set(w, []);
+      byWeek.get(w).push(p.price);
+    }
+    return { ...d, weeks: [...byWeek].map(([w, xs]) => ({ w, m: median(xs) })).sort((a, b) => a.w - b.w) };
+  });
+  const allW = series.flatMap(s => s.weeks);
+  if (!allW.length) return;
+
+  const W = Math.max(320, el.clientWidth), H = W < 500 ? 240 : 280;
+  const m = { t: 10, r: 10, b: 30, l: 40 };
+  const maxW = Math.max(...allW.map(p => p.w));
+  const lo = Math.floor(Math.min(...allW.map(p => p.m)) / 50) * 50;
+  const hi = Math.ceil(Math.max(...allW.map(p => p.m)) / 50) * 50;
+  // Far ahead on the left, the flight on the right: read left to right as time passing.
+  const x = w => m.l + (1 - w / maxW) * (W - m.l - m.r);
+  const y = p => m.t + (1 - (p - lo) / (hi - lo || 1)) * (H - m.t - m.b);
+
+  let g = "";
+  for (let p = lo; p <= hi; p += 50) {
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(p)}" y2="${y(p)}" stroke="var(--grid)"/>`;
+    g += `<text x="${m.l - 6}" y="${y(p) + 4}" text-anchor="end">£${p}</text>`;
+  }
+  const ticks = (W < 500
+    ? [[0, "flight"], [8, "2 mo"], [26, "6 mo"], [39, "9 mo"]]
+    : [[0, "flight"], [4, "1 mo"], [8, "2 mo"], [13, "3 mo"], [26, "6 mo"], [39, "9 mo"]]).filter(([w]) => w <= maxW);
+  for (const [w, l] of ticks)
+    g += `<text x="${x(w)}" y="${H - 10}" text-anchor="${w === 0 ? "end" : "middle"}">${l}</text>`;
+
+  const r = W < 500 ? 2.6 : 3.2;
+  const marks = series.map(s =>
+    `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" points="${s.weeks.map(p => `${x(p.w)},${y(p.m)}`).join(" ")}"/>` +
+    s.weeks.map(p => `<circle cx="${x(p.w)}" cy="${y(p.m)}" r="${r}" fill="${s.color}" stroke="var(--surface)" stroke-width="1.5"/>`).join("")
+  ).join("");
+
+  el.insertAdjacentHTML("afterbegin",
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Typical cheapest fare by weeks before departure">${g}${marks}<line id="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-3)" stroke-dasharray="3 3" style="display:none"/></svg>`);
+
+  const svg = el.querySelector("svg"), xh = svg.getElementById("xh");
+  const move = ev => {
+    const pt = ev.touches ? ev.touches[0] : ev;
+    const b = svg.getBoundingClientRect();
+    const px = (pt.clientX - b.left) * (W / b.width);
+    const w = Math.round((1 - (px - m.l) / (W - m.l - m.r)) * maxW);
+    const rows = series.map(s => ({ s, p: s.weeks.find(p => p.w === w) })).filter(z => z.p);
+    if (!rows.length) { hide(); return; }
+    xh.setAttribute("x1", x(w)); xh.setAttribute("x2", x(w)); xh.style.display = "";
+    const when = w === 0 ? "Final week" : `${w}–${w + 1} weeks ahead`;
+    tip.innerHTML = `<strong>${when}</strong><br>` +
+      rows.map(z => `<span class="dot" style="background:${z.s.color}"></span>${z.s.short} ${gbp(z.p.m)}`).join("<br>");
+    const left = x(w) * (b.width / W);
+    tip.style.left = Math.min(Math.max(left, 80), b.width - 80) + "px";
+    tip.style.top = Math.min(...rows.map(z => y(z.p.m))) * (b.height / H) + "px";
+    tip.style.display = "block";
+  };
+  const hide = () => { tip.style.display = "none"; xh.style.display = "none"; };
+  svg.addEventListener("mousemove", move);
+  svg.addEventListener("touchstart", move, { passive: true });
+  svg.addEventListener("touchmove", move, { passive: true });
+  svg.addEventListener("mouseleave", hide);
+}
+
+function renderWindows(dirs) {
+  const cell = (pts, a, b) => {
+    const xs = inWin(pts, a, b);
+    if (!xs.length) return "–";
+    const q1 = quantile(xs, 0.25), q3 = quantile(xs, 0.75);
+    return `${gbp(median(xs))}<span class="range">${Math.round(q1) === Math.round(q3) ? "" : `${gbp(q1)}–${gbp(q3)}`}</span>`;
+  };
+  document.getElementById("windows").innerHTML =
+    `<tr><th>Booking ahead</th>${dirs.map(d => `<th class="r"><span class="dot" style="background:${d.color}"></span>${d.short}</th>`).join("")}</tr>` +
+    WINDOWS.map(([a, b, l]) => `<tr><td>${l}</td>${dirs.map(d => `<td class="r">${cell(d.pts, a, b)}</td>`).join("")}</tr>`).join("");
+}
+
+// Weekday of travel, booked 2 to 6 months ahead, where short-notice selling out
+// and Christmas don't dominate.
+function renderDow(dirs) {
+  document.getElementById("dow-note").textContent =
+    "Typical fare by day of travel, booked 2 to 6 months ahead. Cheapest day in green, dearest in red.";
+  const meds = dirs.map(d => DAYS.map((_, i) => median(d.pts.filter(p => p.n >= 56 && p.n <= 180 && p.dow === i).map(p => p.price))));
+  const cls = (row, v) => {
+    const vs = row.filter(x => x != null).map(Math.round), r = Math.round(v);
+    if (Math.min(...vs) === Math.max(...vs)) return "";
+    return r === Math.min(...vs) ? "down" : r === Math.max(...vs) ? "up" : "";
+  };
+  document.getElementById("dow").innerHTML =
+    `<tr><th>Day</th>${dirs.map(d => `<th class="r"><span class="dot" style="background:${d.color}"></span>${d.short}</th>`).join("")}</tr>` +
+    DAYS.map((day, i) => `<tr><td>${day}</td>${meds.map(row =>
+      `<td class="r ${row[i] != null ? cls(row, row[i]) : ""}">${row[i] != null ? gbp(row[i]) : "–"}</td>`).join("")}</tr>`).join("");
+}
+
+document.querySelectorAll(".tabs button[data-route]").forEach(b => b.addEventListener("click", () => {
+  route = b.dataset.route;
+  document.querySelectorAll(".tabs button[data-route]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+document.querySelectorAll(".tabs button[data-fare]").forEach(b => b.addEventListener("click", () => {
+  fareKind = b.dataset.fare;
+  document.querySelectorAll(".tabs button[data-fare]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+
+(async () => {
+  let full, ads;
+  [full, ads, runs] = await Promise.all([load("fares.csv"), load("fares_ads.csv"), load("runs.csv")]);
+  obs = { full: readings(full), ads: readings(ads) };
+  document.getElementById("span-note").textContent =
+    `That's ${spanDays} day${spanDays === 1 ? "" : "s"} of checks so far, and the figures will firm up as more come in.`;
+  render();
+  const last = runs[runs.length - 1];
+  if (last) document.getElementById("updated").textContent =
+    `Last checked ${new Date(last.snapshot_utc).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}`;
+})();
+</script>
+</body>
+</html>
