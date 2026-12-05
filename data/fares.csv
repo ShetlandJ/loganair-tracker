@@ -10213,3 +10213,8 @@ snapshot_utc,origin,dest,flight_date,days_out,price,status
 2026-12-05T17:28:35+00:00,GLA,LSI,2026-12-05,0,,flight-no-price
 2026-12-05T17:28:35+00:00,LSI,ABZ,2026-12-24,19,214.99,flight-has-price
 2026-12-05T17:28:35+00:00,LSI,ABZ,2027-05-16,162,119.99,flight-has-price
+2026-12-05T23:27:28+00:00,LSI,EDI,2027-07-20,227,179.99,flight-has-price
+2026-12-05T23:27:28+00:00,EDI,LSI,2026-12-06,1,299.99,flight-has-price
+2026-12-05T23:27:28+00:00,EDI,LSI,2027-03-24,109,169.99,flight-has-price
+2026-12-05T23:27:28+00:00,GLA,LSI,2026-12-06,1,,flight-no-price
+2026-12-05T23:27:28+00:00,ABZ,LSI,2027-07-13,220,119.99,flight-has-price
