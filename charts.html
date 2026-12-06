@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loganair Fare Charts</title>
+<meta name="description" content="Charts on Loganair's November 2026 fare change, ready to download.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --surface: #fcfcfb;
+  --border: #e3e1dc;
+  --text: #0b0b0b;
+  --text-2: #52514e;
+  --text-3: #85837d;
+  --s1: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --border: #2e2d2b;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #8d8b84; --s1: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 0 0 4px; }
+p { margin: 0 0 12px; }
+.sub { color: var(--text-2); margin-bottom: 20px; }
+.muted { color: var(--text-3); font-size: 14px; }
+.back { font-size: 14px; display: inline-block; margin-bottom: 14px; }
+a, a:visited { color: var(--s1); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px 16px; margin: 0 0 20px;
+}
+.art { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #fff; }
+.art svg { display: block; width: 100%; height: auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 8px; }
+.bar button {
+  font: inherit; font-size: 14px; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.bar button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.num { font-size: 13px; font-weight: 600; color: var(--text-3); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+ul { padding-left: 20px; margin: 0 0 12px; }
+li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← Shetland fare watch</a>
+  <h1>Charts on the November fare change</h1>
+  <p class="sub">Nine charts drawn from Loganair's own fare calendar, ready to drop into an article. Each one carries its own title and source line. Download it as a PNG (2400 pixels wide), as an SVG for editing, or as the figures in a CSV to redraw in your own style.</p>
+
+  <section class="card">
+    <h2>Before you use one</h2>
+    <ul class="muted" style="margin:0">
+      <li>Every figure is the cheapest one-way fare per person that Loganair's website calendar showed for each day. It isn't the price of a particular flight, and it can't see the dearer Fly Flex and Fly Flex Plus tickets.</li>
+      <li>"Before" is the check at 11:31 GMT on 4 November 2026, the last before the new fares appeared. "Now" is the check at <span id="now-label"></span>.</li>
+      <li>The full working, Loganair's response and wording that stays within what the data supports are in the <a href="fare-change.html">briefing note</a>.</li>
+    </ul>
+  </section>
+
+  <div id="charts"></div>
+</main>
+
+<script>
+const D={"routes":[{"o":"LSI","d":"EDI","bmin":149.99,"bmax":385.99,"nmin":169.99,"nmax":299.99},{"o":"EDI","d":"LSI","bmin":166.99,"bmax":388.99,"nmin":169.99,"nmax":299.99},{"o":"LSI","d":"GLA","bmin":168.99,"bmax":385.99,"nmin":174.99,"nmax":299.99},{"o":"GLA","d":"LSI","bmin":160.99,"bmax":384.83,"nmin":174.99,"nmax":299.99},{"o":"LSI","d":"ABZ","bmin":115.99,"bmax":353.99,"nmin":119.99,"nmax":289.99},{"o":"ABZ","d":"LSI","bmin":97.99,"bmax":354.99,"nmin":119.99,"nmax":289.99}],"bymonth":[["2026-11",[35,1,88]],["2026-12",[58,8,81]],["2027-01",[95,4,74]],["2027-02",[93,2,66]],["2027-03",[60,3,95]],["2027-04",[95,3,39]],["2027-05",[113,7,54]],["2027-06",[89,10,57]],["2027-07",[104,8,74]],["2027-08",[122,4,41]],["2027-09",[93,3,51]]],"ts":[["2026-10-10",149.99,385.99],["2026-10-11",149.99,385.99],["2026-10-12",149.99,385.99],["2026-10-13",149.99,385.99],["2026-10-14",149.99,385.99],["2026-10-15",149.99,385.99],["2026-10-16",149.99,385.99],["2026-10-17",149.99,385.99],["2026-10-18",149.99,385.99],["2026-10-19",149.99,385.99],["2026-10-20",149.99,385.99],["2026-10-21",149.99,385.99],["2026-10-22",149.99,385.99],["2026-10-23",149.99,385.99],["2026-10-24",149.99,385.99],["2026-10-25",149.99,385.99],["2026-10-26",149.99,385.99],["2026-10-27",149.99,385.99],["2026-10-28",149.99,385.99],["2026-10-29",149.99,385.99],["2026-10-30",149.99,385.99],["2026-10-31",149.99,385.99],["2026-11-01",149.99,385.99],["2026-11-02",149.99,385.99],["2026-11-03",149.99,385.99],["2026-11-04",149.99,299.99],["2026-11-05",149.99,299.99],["2026-11-06",149.99,299.99],["2026-11-07",149.99,299.99],["2026-11-08",169.99,299.99],["2026-11-09",169.99,299.99],["2026-11-10",169.99,299.99],["2026-11-11",169.99,299.99],["2026-11-12",169.99,299.99],["2026-11-13",169.99,299.99],["2026-11-14",169.99,299.99],["2026-11-15",169.99,299.99],["2026-11-16",169.99,299.99],["2026-11-17",169.99,299.99],["2026-11-18",169.99,299.99],["2026-11-19",169.99,299.99],["2026-11-20",169.99,299.99],["2026-11-21",169.99,369.99],["2026-11-22",169.99,369.99],["2026-11-23",169.99,299.99],["2026-11-24",169.99,299.99],["2026-11-25",169.99,299.99],["2026-11-26",169.99,299.99],["2026-11-27",169.99,299.99],["2026-11-28",169.99,299.99],["2026-11-29",169.99,299.99],["2026-11-30",169.99,299.99],["2026-12-01",169.99,299.99],["2026-12-02",169.99,299.99],["2026-12-03",169.99,299.99],["2026-12-04",169.99,299.99],["2026-12-05",169.99,299.99],["2026-12-06",169.99,299.99]],"cb":[["2026-11-04",385.99],["2026-11-05",385.99],["2026-11-06",385.99],["2026-11-07",330.99],["2026-11-08",330.99],["2026-11-09",304.99],["2026-11-10",330.99],["2026-11-11",330.99],["2026-11-12",330.99],["2026-11-15",330.99],["2026-11-16",251.99],["2026-11-17",278.99],["2026-11-18",304.99],["2026-11-19",304.99],["2026-11-20",304.99],["2026-11-21",304.99],["2026-11-22",251.99],["2026-11-23",278.99],["2026-11-24",251.99],["2026-11-25",304.99],["2026-11-26",304.99],["2026-11-27",304.99],["2026-11-28",304.99],["2026-12-01",222.99],["2026-12-02",278.99],["2026-12-03",278.99],["2026-12-04",304.99],["2026-12-05",278.99],["2026-12-06",222.99],["2026-12-07",222.99],["2026-12-08",193.99],["2026-12-09",304.99],["2026-12-10",222.99],["2026-12-11",278.99],["2026-12-12",278.99],["2026-12-13",278.99],["2026-12-14",149.99],["2026-12-15",193.99],["2026-12-16",222.99],["2026-12-17",222.99],["2026-12-18",278.99],["2026-12-19",330.99],["2026-12-20",251.99],["2026-12-21",222.99],["2026-12-22",251.99],["2026-12-23",304.99],["2026-12-24",222.99],["2026-12-26",304.99],["2027-01-02",304.99],["2027-01-03",330.99],["2027-01-04",251.99],["2027-01-05",193.99],["2027-01-06",193.99],["2027-01-07",149.99],["2027-01-08",149.99],["2027-01-09",222.99],["2027-01-10",278.99],["2027-01-11",149.99],["2027-01-12",149.99],["2027-01-13",149.99],["2027-01-14",149.99],["2027-01-15",222.99],["2027-01-16",193.99],["2027-01-17",193.99],["2027-01-18",149.99],["2027-01-19",149.99],["2027-01-20",149.99],["2027-01-21",149.99],["2027-01-22",193.99],["2027-01-23",278.99],["2027-01-24",149.99],["2027-01-25",149.99],["2027-01-26",149.99],["2027-01-27",278.99],["2027-01-28",385.99],["2027-01-29",278.99],["2027-01-30",304.99],["2027-02-01",149.99],["2027-02-02",149.99],["2027-02-03",193.99],["2027-02-04",149.99],["2027-02-05",149.99],["2027-02-06",149.99],["2027-02-07",149.99],["2027-02-08",149.99],["2027-02-09",149.99],["2027-02-10",251.99],["2027-02-11",149.99],["2027-02-12",193.99],["2027-02-13",251.99],["2027-02-14",251.99],["2027-02-15",193.99],["2027-02-16",149.99],["2027-02-17",149.99],["2027-02-18",149.99],["2027-02-19",149.99],["2027-02-20",251.99],["2027-02-21",251.99],["2027-02-22",149.99],["2027-02-23",149.99],["2027-02-24",149.99],["2027-02-25",222.99],["2027-02-26",149.99],["2027-02-27",278.99],["2027-03-01",278.99],["2027-03-02",149.99],["2027-03-03",149.99],["2027-03-04",222.99],["2027-03-05",222.99],["2027-03-06",278.99],["2027-03-07",251.99],["2027-03-08",149.99],["2027-03-09",149.99],["2027-03-10",149.99],["2027-03-11",149.99],["2027-03-12",222.99],["2027-03-13",251.99],["2027-03-14",149.99],["2027-03-15",149.99],["2027-03-16",251.99],["2027-03-17",149.99],["2027-03-18",193.99],["2027-03-19",149.99],["2027-03-20",251.99],["2027-03-22",193.99],["2027-03-23",251.99],["2027-03-24",251.99],["2027-03-25",222.99],["2027-03-26",251.99],["2027-03-27",304.99],["2027-04-01",149.99],["2027-04-02",149.99],["2027-04-03",149.99],["2027-04-04",149.99],["2027-04-05",149.99],["2027-04-06",149.99],["2027-04-07",149.99],["2027-04-08",149.99],["2027-04-09",149.99],["2027-04-10",149.99],["2027-04-11",149.99],["2027-04-12",149.99],["2027-04-13",149.99],["2027-04-14",149.99],["2027-04-15",222.99],["2027-04-16",149.99],["2027-04-17",149.99],["2027-04-18",149.99],["2027-04-19",149.99],["2027-04-20",149.99],["2027-04-21",149.99],["2027-04-22",222.99],["2027-04-23",222.99],["2027-04-24",149.99],["2027-05-01",149.99],["2027-05-02",149.99],["2027-05-03",149.99],["2027-05-04",149.99],["2027-05-05",149.99],["2027-05-06",149.99],["2027-05-07",222.99],["2027-05-08",222.99],["2027-05-09",222.99],["2027-05-10",149.99],["2027-05-11",149.99],["2027-05-12",149.99],["2027-05-13",222.99],["2027-05-14",149.99],["2027-05-15",149.99],["2027-05-16",222.99],["2027-05-17",149.99],["2027-05-18",149.99],["2027-05-19",149.99],["2027-05-20",222.99],["2027-05-21",222.99],["2027-05-22",278.99],["2027-05-23",193.99],["2027-05-24",149.99],["2027-05-25",193.99],["2027-05-26",193.99],["2027-05-27",149.99],["2027-05-28",278.99],["2027-05-29",222.99],["2027-06-01",149.99],["2027-06-02",149.99],["2027-06-03",149.99],["2027-06-04",149.99],["2027-06-05",251.99],["2027-06-06",149.99],["2027-06-07",149.99],["2027-06-08",149.99],["2027-06-09",149.99],["2027-06-10",251.99],["2027-06-11",278.99],["2027-06-12",278.99],["2027-06-13",193.99],["2027-06-14",149.99],["2027-06-15",149.99],["2027-06-16",149.99],["2027-06-17",149.99],["2027-06-18",149.99],["2027-06-19",251.99],["2027-06-20",222.99],["2027-06-21",222.99],["2027-06-22",222.99],["2027-06-23",149.99],["2027-06-24",222.99],["2027-06-25",149.99],["2027-06-26",149.99],["2027-07-01",149.99],["2027-07-02",222.99],["2027-07-03",251.99],["2027-07-04",149.99],["2027-07-05",222.99],["2027-07-06",222.99],["2027-07-07",149.99],["2027-07-08",278.99],["2027-07-09",149.99],["2027-07-10",278.99],["2027-07-11",193.99],["2027-07-12",149.99],["2027-07-13",149.99],["2027-07-14",149.99],["2027-07-15",149.99],["2027-07-16",149.99],["2027-07-17",278.99],["2027-07-18",149.99],["2027-07-19",149.99],["2027-07-20",149.99],["2027-07-21",251.99],["2027-07-22",251.99],["2027-07-23",222.99],["2027-07-24",222.99],["2027-07-25",193.99],["2027-07-26",149.99],["2027-07-27",149.99],["2027-07-28",149.99],["2027-07-29",222.99],["2027-07-30",149.99],["2027-07-31",251.99],["2027-08-01",149.99],["2027-08-02",149.99],["2027-08-03",149.99],["2027-08-04",193.99],["2027-08-05",149.99],["2027-08-06",149.99],["2027-08-07",222.99],["2027-08-08",149.99],["2027-08-09",149.99],["2027-08-10",149.99],["2027-08-11",149.99],["2027-08-12",222.99],["2027-08-13",193.99],["2027-08-14",149.99],["2027-08-15",149.99],["2027-08-16",149.99],["2027-08-17",149.99],["2027-08-18",149.99],["2027-08-19",149.99],["2027-08-20",149.99],["2027-08-21",149.99],["2027-08-22",149.99],["2027-08-23",149.99],["2027-08-24",149.99],["2027-08-25",149.99],["2027-08-26",222.99],["2027-08-27",149.99],["2027-08-28",222.99],["2027-09-01",149.99],["2027-09-02",222.99],["2027-09-03",149.99],["2027-09-04",222.99],["2027-09-05",149.99],["2027-09-06",149.99],["2027-09-07",149.99],["2027-09-08",149.99],["2027-09-09",149.99],["2027-09-10",222.99],["2027-09-11",149.99],["2027-09-12",222.99],["2027-09-13",149.99],["2027-09-14",149.99],["2027-09-15",149.99],["2027-09-16",149.99],["2027-09-17",222.99],["2027-09-18",222.99],["2027-09-19",149.99],["2027-09-20",149.99],["2027-09-21",149.99],["2027-09-22",149.99],["2027-09-23",222.99],["2027-09-24",222.99],["2027-09-25",149.99],["2027-09-26",149.99],["2027-09-27",149.99],["2027-09-28",149.99],["2027-09-29",149.99],["2027-09-30",251.99]],"cn":[["2026-12-06",299.99],["2026-12-07",299.99],["2026-12-08",299.99],["2026-12-09",299.99],["2026-12-10",287.99],["2026-12-11",299.99],["2026-12-12",299.99],["2026-12-13",299.99],["2026-12-14",251.99],["2026-12-15",275.99],["2026-12-16",275.99],["2026-12-17",275.99],["2026-12-18",287.99],["2026-12-19",299.99],["2026-12-20",287.99],["2026-12-21",275.99],["2026-12-22",263.99],["2026-12-23",275.99],["2026-12-24",263.99],["2026-12-26",275.99],["2027-01-02",287.99],["2027-01-03",299.99],["2027-01-04",263.99],["2027-01-05",240.99],["2027-01-06",240.99],["2027-01-07",179.99],["2027-01-08",240.99],["2027-01-09",251.99],["2027-01-10",251.99],["2027-01-11",222.99],["2027-01-12",169.99],["2027-01-13",169.99],["2027-01-14",222.99],["2027-01-15",251.99],["2027-01-16",222.99],["2027-01-17",222.99],["2027-01-18",199.99],["2027-01-19",169.99],["2027-01-20",199.99],["2027-01-21",169.99],["2027-01-22",251.99],["2027-01-23",240.99],["2027-01-24",179.99],["2027-01-25",199.99],["2027-01-26",179.99],["2027-01-27",263.99],["2027-01-28",299.99],["2027-01-29",275.99],["2027-01-30",287.99],["2027-02-01",251.99],["2027-02-02",240.99],["2027-02-03",179.99],["2027-02-04",199.99],["2027-02-05",275.99],["2027-02-06",251.99],["2027-02-07",199.99],["2027-02-08",179.99],["2027-02-09",199.99],["2027-02-10",263.99],["2027-02-11",263.99],["2027-02-12",263.99],["2027-02-13",251.99],["2027-02-14",179.99],["2027-02-15",251.99],["2027-02-16",199.99],["2027-02-17",251.99],["2027-02-18",263.99],["2027-02-19",240.99],["2027-02-20",222.99],["2027-02-21",240.99],["2027-02-22",199.99],["2027-02-23",222.99],["2027-02-24",199.99],["2027-02-25",251.99],["2027-02-26",251.99],["2027-02-27",222.99],["2027-03-01",240.99],["2027-03-02",179.99],["2027-03-03",240.99],["2027-03-04",222.99],["2027-03-05",263.99],["2027-03-06",222.99],["2027-03-07",199.99],["2027-03-08",179.99],["2027-03-09",179.99],["2027-03-10",179.99],["2027-03-11",222.99],["2027-03-12",263.99],["2027-03-13",222.99],["2027-03-14",179.99],["2027-03-15",179.99],["2027-03-16",199.99],["2027-03-17",179.99],["2027-03-18",222.99],["2027-03-19",199.99],["2027-03-20",240.99],["2027-03-21",240.99],["2027-03-22",179.99],["2027-03-23",179.99],["2027-03-24",199.99],["2027-03-25",240.99],["2027-03-26",199.99],["2027-03-27",251.99],["2027-04-01",179.99],["2027-04-02",179.99],["2027-04-03",199.99],["2027-04-04",169.99],["2027-04-05",179.99],["2027-04-06",179.99],["2027-04-07",169.99],["2027-04-08",179.99],["2027-04-09",179.99],["2027-04-10",169.99],["2027-04-11",169.99],["2027-04-12",169.99],["2027-04-13",169.99],["2027-04-14",169.99],["2027-04-15",199.99],["2027-04-16",179.99],["2027-04-17",169.99],["2027-04-18",199.99],["2027-04-19",169.99],["2027-04-20",179.99],["2027-04-21",169.99],["2027-04-22",222.99],["2027-04-23",199.99],["2027-04-24",179.99],["2027-05-01",169.99],["2027-05-02",179.99],["2027-05-03",179.99],["2027-05-04",179.99],["2027-05-05",169.99],["2027-05-06",199.99],["2027-05-07",199.99],["2027-05-08",222.99],["2027-05-09",199.99],["2027-05-10",179.99],["2027-05-11",169.99],["2027-05-12",199.99],["2027-05-13",240.99],["2027-05-14",179.99],["2027-05-15",179.99],["2027-05-16",199.99],["2027-05-17",169.99],["2027-05-18",169.99],["2027-05-19",199.99],["2027-05-20",240.99],["2027-05-21",240.99],["2027-05-22",263.99],["2027-05-23",222.99],["2027-05-24",179.99],["2027-05-25",222.99],["2027-05-26",199.99],["2027-05-27",222.99],["2027-05-28",251.99],["2027-05-29",251.99],["2027-06-01",169.99],["2027-06-02",169.99],["2027-06-03",169.99],["2027-06-04",179.99],["2027-06-05",251.99],["2027-06-06",179.99],["2027-06-07",179.99],["2027-06-08",199.99],["2027-06-09",199.99],["2027-06-10",251.99],["2027-06-11",251.99],["2027-06-12",251.99],["2027-06-13",179.99],["2027-06-14",199.99],["2027-06-15",199.99],["2027-06-16",169.99],["2027-06-17",199.99],["2027-06-18",199.99],["2027-06-19",199.99],["2027-06-20",199.99],["2027-06-21",199.99],["2027-06-22",199.99],["2027-06-23",199.99],["2027-06-24",240.99],["2027-06-25",199.99],["2027-06-26",179.99],["2027-07-01",169.99],["2027-07-02",251.99],["2027-07-03",251.99],["2027-07-04",199.99],["2027-07-05",240.99],["2027-07-06",240.99],["2027-07-07",169.99],["2027-07-08",263.99],["2027-07-09",169.99],["2027-07-10",251.99],["2027-07-11",199.99],["2027-07-12",169.99],["2027-07-13",179.99],["2027-07-14",199.99],["2027-07-15",179.99],["2027-07-16",179.99],["2027-07-17",240.99],["2027-07-18",199.99],["2027-07-19",169.99],["2027-07-20",179.99],["2027-07-21",251.99],["2027-07-22",251.99],["2027-07-23",240.99],["2027-07-24",222.99],["2027-07-25",199.99],["2027-07-26",199.99],["2027-07-27",179.99],["2027-07-28",179.99],["2027-07-29",240.99],["2027-07-30",199.99],["2027-07-31",251.99],["2027-08-01",179.99],["2027-08-02",169.99],["2027-08-03",179.99],["2027-08-04",199.99],["2027-08-05",199.99],["2027-08-06",179.99],["2027-08-07",199.99],["2027-08-08",199.99],["2027-08-09",199.99],["2027-08-10",179.99],["2027-08-11",169.99],["2027-08-12",240.99],["2027-08-13",179.99],["2027-08-14",199.99],["2027-08-15",199.99],["2027-08-16",179.99],["2027-08-17",169.99],["2027-08-18",179.99],["2027-08-19",179.99],["2027-08-20",179.99],["2027-08-21",199.99],["2027-08-22",199.99],["2027-08-23",199.99],["2027-08-24",199.99],["2027-08-25",199.99],["2027-08-26",240.99],["2027-08-27",179.99],["2027-08-28",199.99],["2027-09-01",179.99],["2027-09-02",240.99],["2027-09-03",199.99],["2027-09-04",199.99],["2027-09-05",179.99],["2027-09-06",169.99],["2027-09-07",240.99],["2027-09-08",179.99],["2027-09-09",199.99],["2027-09-10",240.99],["2027-09-11",199.99],["2027-09-12",199.99],["2027-09-13",169.99],["2027-09-14",169.99],["2027-09-15",179.99],["2027-09-16",251.99],["2027-09-17",240.99],["2027-09-18",240.99],["2027-09-19",199.99],["2027-09-20",179.99],["2027-09-21",179.99],["2027-09-22",199.99],["2027-09-23",240.99],["2027-09-24",240.99],["2027-09-25",199.99],["2027-10-01",199.99],["2027-10-02",251.99],["2027-10-03",263.99],["2027-10-04",179.99],["2027-10-05",199.99],["2027-10-06",199.99],["2027-10-07",169.99],["2027-10-08",251.99],["2027-10-09",251.99],["2027-10-10",263.99],["2027-10-11",240.99],["2027-10-12",240.99],["2027-10-13",169.99],["2027-10-14",169.99],["2027-10-15",199.99],["2027-10-16",240.99],["2027-10-17",199.99],["2027-10-18",179.99],["2027-10-19",179.99],["2027-10-20",179.99],["2027-10-21",199.99],["2027-10-22",179.99],["2027-10-23",199.99],["2027-10-24",179.99],["2027-10-25",169.99],["2027-10-26",169.99],["2027-10-27",199.99],["2027-10-28",169.99],["2027-10-29",179.99],["2027-10-30",179.99]]};
+
+const NOW = "2026-12-06T13:54:45";
+const NOW_SHORT = "6 Dec";
+const NOW_LONG = "6 December 2026";
+
+const C = {
+  ink: "#0b0b0b", ink2: "#52514e", ink3: "#85837d", grid: "#e8e6e1", axis: "#c9c7c1",
+  before: "#a9a7a1", blue: "#2a78d6", orange: "#eb6834", same: "#d6d4ce", bg: "#ffffff",
+};
+const FONT = `-apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif`;
+const W = 1200;
+const PAD = 56;
+const NAMES = { LSI: "Sumburgh", EDI: "Edinburgh", GLA: "Glasgow", ABZ: "Aberdeen" };
+const routeName = r => `${NAMES[r.o]} to ${NAMES[r.d]}`;
+const SOURCE = `Source: Loganair website fare calendar, recorded by Shetland fare watch (James Stewart). Cheapest one-way fare per person on each day.`;
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const gbp = p => "£" + p.toFixed(2);
+const gbp0 = p => "£" + Math.round(p);
+function t(x, y, s, o = {}) {
+  const a = Object.assign({ size: 20, fill: C.ink2, weight: 400, anchor: "start" }, o);
+  return `<text x="${x}" y="${y}" font-size="${a.size}" fill="${a.fill}" font-weight="${a.weight}" text-anchor="${a.anchor}"${a.base ? ` dominant-baseline="${a.base}"` : ""}>${esc(s)}</text>`;
+}
+const line = (x1, y1, x2, y2, stroke, w = 1, extra = "") =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" ${extra}/>`;
+
+// Every chart is a white artboard with title, subtitle, plot and source, so the downloaded
+// image stands on its own. `plot` gets the top y of the plot area and returns [svg, height].
+function frame(title, subtitle, plot, note) {
+  let y = PAD + 30;
+  let out = t(PAD, y, title, { size: 36, fill: C.ink, weight: 700 });
+  y += 14;
+  for (const s of [].concat(subtitle)) { y += 32; out += t(PAD, y, s, { size: 23, fill: C.ink2 }); }
+  y += 40;
+  const [body, h] = plot(y);
+  out += body;
+  y += h + 36;
+  out += line(PAD, y, W - PAD, y, C.grid, 1.5);
+  y += 30;
+  for (const s of [].concat(note || [])) { out += t(PAD, y, s, { size: 17, fill: C.ink3 }); y += 24; }
+  out += t(PAD, y, SOURCE, { size: 17, fill: C.ink3 });
+  const H = y + 34;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family='${FONT}'>` +
+    `<rect width="${W}" height="${H}" fill="${C.bg}"/>${out}</svg>`;
+}
+
+function yAxis(x0, x1, sy, ticks, fmt = gbp0) {
+  return ticks.map(v => line(x0, sy(v), x1, sy(v), C.grid, 1.5) + t(x0 - 12, sy(v) + 7, fmt(v), { size: 18, fill: C.ink3, anchor: "end" })).join("");
+}
+const legendDot = (x, y, color, label) =>
+  `<circle cx="${x + 8}" cy="${y - 7}" r="8" fill="${color}"/>` + t(x + 24, y, label, { size: 20, fill: C.ink2 });
+
+const R = D.routes;
+const edi = R.find(r => r.o === "LSI" && r.d === "EDI");
+
+const CHARTS = [];
+
+// 1 · Both ends of the range, Sumburgh to Edinburgh
+CHARTS.push({
+  slug: "top-down-bottom-up",
+  name: "The top came down, the bottom went up",
+  about: "Lowest and highest fare on sale, Sumburgh to Edinburgh, before and now. The single picture of the change.",
+  csv: [["when", "lowest", "highest"], ["4 Nov 2026 11:31", edi.bmin, edi.bmax], [NOW, edi.nmin, edi.nmax]],
+  svg: () => frame(
+    "Loganair cut its top fare, and raised its cheapest",
+    ["Lowest and highest one-way fare on sale on any date, Sumburgh to Edinburgh"],
+    y0 => {
+      const h = 480, lo = 0, hi = 420, x0 = PAD + 70, x1 = W - PAD;
+      const sy = v => y0 + h - (v - lo) / (hi - lo) * h;
+      let s = yAxis(x0, x1, sy, [0, 100, 200, 300, 400]);
+      const cols = [
+        { x: 360, min: edi.bmin, max: edi.bmax, c: C.before, label: "Before, 4 Nov" },
+        { x: 680, min: edi.nmin, max: edi.nmax, c: C.blue, label: `Now, ${NOW_SHORT}` },
+      ];
+      const bw = 120;
+      for (const k of cols) {
+        s += `<rect x="${k.x - bw / 2}" y="${sy(k.max)}" width="${bw}" height="${sy(k.min) - sy(k.max)}" rx="6" fill="${k.c}"/>`;
+        s += t(k.x + bw / 2 + 16, sy(k.max) + 8, gbp(k.max), { size: 26, fill: C.ink, weight: 700 });
+        s += t(k.x + bw / 2 + 16, sy(k.max) + 34, "highest", { size: 19, fill: C.ink3 });
+        s += t(k.x + bw / 2 + 16, sy(k.min) + 8, gbp(k.min), { size: 26, fill: C.ink, weight: 700 });
+        s += t(k.x + bw / 2 + 16, sy(k.min) + 34, "cheapest", { size: 19, fill: C.ink3 });
+        s += t(k.x, y0 + h + 36, k.label, { size: 22, fill: C.ink, weight: 600, anchor: "middle" });
+      }
+      // change callouts
+      const cx = 1040;
+      s += t(cx, sy((edi.bmax + edi.nmax) / 2) + 2, `−£${Math.round(edi.bmax - edi.nmax)}`, { size: 34, fill: C.blue, weight: 700, anchor: "middle" });
+      s += t(cx, sy((edi.bmax + edi.nmax) / 2) + 30, "top fare", { size: 19, fill: C.ink3, anchor: "middle" });
+      s += t(cx, sy(edi.nmin) - 22, `+£${Math.round(edi.nmin - edi.bmin)}`, { size: 34, fill: C.orange, weight: 700, anchor: "middle" });
+      s += t(cx, sy(edi.nmin) + 6, "cheapest fare", { size: 19, fill: C.ink3, anchor: "middle" });
+      s += line(x0, sy(0), x1, sy(0), C.axis, 2);
+      return [s, h + 44];
+    },
+    [`"Before" is 11:31 GMT on 4 November 2026; "now" is ${NOW_LONG}. Covers every date on sale, up to 330 days ahead.`, `Glasgow shows the same pattern.`]
+  ),
+});
+
+// 2 · Lowest fare, all six routes
+const byRise = [...R].sort((a, b) => (b.nmin - b.bmin) - (a.nmin - a.bmin));
+CHARTS.push({
+  slug: "cheapest-fare-every-route",
+  name: "The cheapest fare went up on all six routes",
+  about: "Lowest fare before and now on each Sumburgh route, with the rise.",
+  csv: [["route", "lowest_before_4_nov", "lowest_now", "rise"], ...byRise.map(r => [routeName(r), r.bmin, r.nmin, (r.nmin - r.bmin).toFixed(2)])],
+  svg: () => frame(
+    "The cheapest fare went up on all six Sumburgh routes",
+    ["Lowest one-way fare on sale on any date, before the change and now"],
+    y0 => dumbbell(y0, byRise, "bmin", "nmin", 80, 200, [80, 120, 160, 200], C.orange,
+      r => `+£${Math.round(r.nmin - r.bmin)}`),
+    `Before: 11:31 GMT on 4 November 2026. Now: ${NOW_LONG}. Every date on sale, up to 330 days ahead.`
+  ),
+});
+
+// 3 · Highest fare, all six routes
+CHARTS.push({
+  slug: "highest-fare-every-route",
+  name: "The highest fares fell by 18% to 23%",
+  about: "Highest fare before and now on each route. The part of the change Loganair announced.",
+  csv: [["route", "highest_before_4_nov", "highest_now", "change_pct"], ...R.map(r => [routeName(r), r.bmax, r.nmax, Math.round((r.nmax / r.bmax - 1) * 100)])],
+  svg: () => frame(
+    "The highest fares fell by 18% to 23%",
+    ["Highest one-way fare on sale on any date, before the change and now"],
+    y0 => dumbbell(y0, R, "bmax", "nmax", 260, 400, [260, 300, 340, 380], C.blue,
+      r => `${Math.round((r.nmax / r.bmax - 1) * 100)}%`.replace("-", "−")),
+    `Before: 11:31 GMT on 4 November 2026. Now: ${NOW_LONG}. A few dates have briefly shown dearer fares since, up to £369.99.`
+  ),
+});
+
+function dumbbell(y0, rows, kb, kn, lo, hi, ticks, col, delta) {
+  const x0 = 380, x1 = W - PAD - 130, rh = 74, top = 56;
+  const sx = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+  let s = legendDot(x0, y0 + 4, C.before, "Before, 4 Nov") + legendDot(x0 + 210, y0 + 4, col, `Now, ${NOW_SHORT}`);
+  const yb = y0 + top, h = rows.length * rh;
+  for (const v of ticks) s += line(sx(v), yb, sx(v), yb + h, C.grid, 1.5) + t(sx(v), yb + h + 30, gbp0(v), { size: 18, fill: C.ink3, anchor: "middle" });
+  s += t(W - PAD, yb - 16, "Change", { size: 18, fill: C.ink3, anchor: "end", weight: 600 });
+  rows.forEach((r, i) => {
+    const y = yb + i * rh + rh / 2, a = sx(r[kb]), b = sx(r[kn]);
+    s += t(PAD, y + 7, routeName(r), { size: 22, fill: C.ink, weight: 500 });
+    s += line(a, y, b, y, C.axis, 4, `stroke-linecap="round"`);
+    s += `<circle cx="${a}" cy="${y}" r="11" fill="${C.before}" stroke="#fff" stroke-width="2"/>`;
+    s += `<circle cx="${b}" cy="${y}" r="11" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+    const left = Math.min(a, b), right = Math.max(a, b), bFirst = a < b;
+    s += t(left - 20, y + 7, gbp(bFirst ? r[kb] : r[kn]), { size: 18, fill: C.ink2, anchor: "end" });
+    s += t(right + 20, y + 7, gbp(bFirst ? r[kn] : r[kb]), { size: 18, fill: C.ink2 });
+    s += t(W - PAD, y + 8, delta(r), { size: 24, fill: C.ink, weight: 700, anchor: "end" });
+  });
+  return [s, top + h + 34];
+}
+
+// 4 · Rise in cheapest fare as bars
+CHARTS.push({
+  slug: "rise-in-cheapest-fare",
+  name: "How much the cheapest fare rose",
+  about: "A simpler cut of chart 2: just the rise, one bar per route.",
+  csv: [["route", "lowest_before_4_nov", "lowest_now", "rise"], ...byRise.map(r => [routeName(r), r.bmin, r.nmin, (r.nmin - r.bmin).toFixed(2)])],
+  svg: () => frame(
+    "How much the cheapest fare rose on each route",
+    ["Rise in the lowest one-way fare on sale, 4 November to now"],
+    y0 => {
+      const x0 = 380, x1 = W - PAD - 340, rh = 72, max = 25;
+      const sx = v => x0 + v / max * (x1 - x0);
+      let s = "";
+      byRise.forEach((r, i) => {
+        const y = y0 + i * rh, d = r.nmin - r.bmin;
+        s += t(PAD, y + rh / 2 + 7, routeName(r), { size: 22, fill: C.ink, weight: 500 });
+        s += `<path d="M${x0},${y + 14} H${sx(d) - 5} a5,5 0 0 1 5,5 V${y + rh - 19} a5,5 0 0 1 -5,5 H${x0} Z" fill="${C.orange}"/>`;
+        s += t(sx(d) + 14, y + rh / 2 + 9, `+£${Math.round(d)}`, { size: 26, fill: C.ink, weight: 700 });
+        s += t(W - PAD, y + rh / 2 + 7, `${gbp(r.bmin)} → ${gbp(r.nmin)}`, { size: 19, fill: C.ink3, anchor: "end" });
+      });
+      s += line(x0, y0, x0, y0 + byRise.length * rh, C.axis, 2);
+      return [s, byRise.length * rh];
+    },
+    `Lowest fare on any date up to 330 days ahead: 11:31 GMT on 4 November 2026 against ${NOW_LONG}.`
+  ),
+});
+
+// 5 · Dearer vs cheaper by month
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const tot = D.bymonth.reduce((a, [, v]) => [a[0] + v[0], a[1] + v[1], a[2] + v[2]], [0, 0, 0]);
+CHARTS.push({
+  slug: "dearer-cheaper-by-month",
+  name: `${tot[0].toLocaleString()} dates got dearer, ${tot[2]} got cheaper`,
+  about: "The same flight dates either side of the change, by month of travel. Shows it was a rebalancing more than a cut.",
+  csv: [["month_of_flight", "dearer", "unchanged", "cheaper"], ...D.bymonth.map(([m, v]) => [m, ...v])],
+  svg: () => frame(
+    `${tot[0].toLocaleString()} flight dates got dearer and ${tot[2]} got cheaper`,
+    ["Each date's cheapest fare before and after the change, all six Sumburgh routes, by month of flight"],
+    y0 => {
+      const x0 = PAD + 70, x1 = W - PAD, h = 440, m = 130;
+      const n = D.bymonth.length, cw = (x1 - x0) / n, bw = cw * 0.56;
+      const mid = y0 + 36 + h / 2, sc = (h / 2) / m;
+      let s = legendDot(x0, y0 + 4, C.orange, "Got dearer") + legendDot(x0 + 180, y0 + 4, C.blue, "Got cheaper");
+      for (const v of [-100, -50, 50, 100]) s += line(x0, mid - v * sc, x1, mid - v * sc, C.grid, 1.5) + t(x0 - 12, mid - v * sc + 7, Math.abs(v), { size: 18, fill: C.ink3, anchor: "end" });
+      D.bymonth.forEach(([mo, [up, , dn]], i) => {
+        const cx = x0 + cw * i + cw / 2, yr = mo.slice(5) === "01" || i === 0 ? ` ${mo.slice(0, 4)}` : "";
+        s += `<path d="M${cx - bw / 2},${mid - 1} V${mid - up * sc + 5} a5,5 0 0 1 5,-5 H${cx + bw / 2 - 5} a5,5 0 0 1 5,5 V${mid - 1} Z" fill="${C.orange}"/>`;
+        s += `<path d="M${cx - bw / 2},${mid + 1} V${mid + dn * sc - 5} a5,5 0 0 0 5,5 H${cx + bw / 2 - 5} a5,5 0 0 0 5,-5 V${mid + 1} Z" fill="${C.blue}"/>`;
+        s += t(cx, mid - up * sc - 10, up, { size: 18, fill: C.ink2, anchor: "middle" });
+        s += t(cx, mid + dn * sc + 26, dn, { size: 18, fill: C.ink2, anchor: "middle" });
+        s += t(cx, y0 + 36 + h + 40, MON[+mo.slice(5) - 1], { size: 19, fill: C.ink, anchor: "middle", weight: 500 });
+        if (yr) s += t(cx, y0 + 36 + h + 64, yr.trim(), { size: 17, fill: C.ink3, anchor: "middle" });
+      });
+      s += line(x0, mid, x1, mid, C.axis, 2);
+      return [s, 36 + h + 66];
+    },
+    [`Compares 11:31 GMT on 4 November with 23:29 on 6 November 2026 for the ${(tot[0] + tot[1] + tot[2]).toLocaleString()} dates with a fare at both; ${tot[1]} were unchanged.`,
+     `November counts flights from the 7th. The rises were typically smaller than the cuts, so the average change across all dates was a fall of 99p.`]
+  ),
+});
+
+// 6 · The £149.99 fare
+CHARTS.push({
+  slug: "the-149-fare",
+  name: "The £149.99 Edinburgh fare has gone",
+  about: "One square for each day you could fly Sumburgh to Edinburgh for £149.99 before the change. None now.",
+  csv: [["when", "dates_at_149_99_or_less", "cheapest_fare"], ["4 Nov 2026 11:31", 153, edi.bmin], [NOW, 0, edi.nmin]],
+  svg: () => frame(
+    "The £149.99 fare to Edinburgh has gone",
+    ["Days you could fly Sumburgh to Edinburgh for £149.99 one way"],
+    y0 => {
+      const cols = 17, sz = 26, gap = 5, x0 = PAD;
+      let s = t(x0, y0 + 10, "Before, 4 Nov", { size: 22, fill: C.ink, weight: 600 });
+      for (let i = 0; i < 153; i++) {
+        const cx = x0 + (i % cols) * (sz + gap), cy = y0 + 34 + Math.floor(i / cols) * (sz + gap);
+        s += `<rect x="${cx}" y="${cy}" width="${sz}" height="${sz}" rx="4" fill="${C.before}"/>`;
+      }
+      const gw = cols * (sz + gap), gh = 9 * (sz + gap);
+      s += t(x0, y0 + 34 + gh + 52, "153 days", { size: 44, fill: C.ink, weight: 700 });
+      const x2 = x0 + gw + 110;
+      s += t(x2, y0 + 10, `Now, ${NOW_SHORT}`, { size: 22, fill: C.ink, weight: 600 });
+      s += t(x2, y0 + 34 + gh + 52, "0 days", { size: 44, fill: C.ink, weight: 700 });
+      s += t(x2, y0 + 120, "The cheapest fare on", { size: 22, fill: C.ink2 });
+      s += t(x2, y0 + 150, "this route is now", { size: 22, fill: C.ink2 });
+      s += t(x2, y0 + 200, gbp(edi.nmin), { size: 44, fill: C.orange, weight: 700 });
+      return [s, 34 + gh + 60];
+    },
+    `153 of the dates on sale at 11:31 GMT on 4 November 2026 were priced at £149.99. None of the dates on sale on ${NOW_LONG} is at or below it.`
+  ),
+});
+
+// 7 · Short notice: Edinburgh/Glasgow vs Aberdeen
+const SN = [
+  { label: "Edinburgh and Glasgow", n: 185, cheaper: 158, same: 9, dearer: 18 },
+  { label: "Aberdeen", n: 98, cheaper: 20, same: 0, dearer: 78 },
+];
+CHARTS.push({
+  slug: "short-notice-edinburgh-glasgow-aberdeen",
+  name: "Short notice: Edinburgh and Glasgow cheaper, Aberdeen dearer",
+  about: "Flights in the 60 days after the change. The cut was felt on Edinburgh and Glasgow; most Aberdeen dates went up, typically £5 to £7.",
+  csv: [["routes", "dates", "cheaper", "unchanged", "dearer"], ...SN.map(r => [r.label, r.n, r.cheaper, r.same, r.dearer])],
+  svg: () => frame(
+    "Aberdeen missed out on the short-notice cut",
+    ["Flight dates in the 60 days after the change: how each one's cheapest fare moved"],
+    y0 => {
+      const x0 = PAD, x1 = W - PAD, bh = 64, rh = 170;
+      let s = legendDot(x0, y0 + 4, C.blue, "Cheaper") + legendDot(x0 + 150, y0 + 4, C.same, "Unchanged") + legendDot(x0 + 320, y0 + 4, C.orange, "Dearer");
+      SN.forEach((r, i) => {
+        const y = y0 + 64 + i * rh;
+        s += t(x0, y, r.label, { size: 24, fill: C.ink, weight: 600 }) + t(x1, y, `${r.n} dates, both directions`, { size: 19, fill: C.ink3, anchor: "end" });
+        let x = x0;
+        for (const [k, col] of [["cheaper", C.blue], ["same", C.same], ["dearer", C.orange]]) {
+          if (!r[k]) continue;
+          const w = r[k] / r.n * (x1 - x0);
+          s += `<rect x="${x}" y="${y + 18}" width="${Math.max(w - 3, 1)}" height="${bh}" rx="5" fill="${col}"/>`;
+          if (w > 70) s += t(x + 16, y + 18 + bh / 2 + 10, r[k], { size: 28, fill: k === "same" ? C.ink : "#fff", weight: 700 });
+          x += w;
+        }
+      });
+      return [s, 64 + rh * 2 - 70];
+    },
+    `Each date's cheapest fare at 11:31 GMT on 4 November against 23:29 on 6 November 2026, for flights from 7 November to 3 January.`
+  ),
+});
+
+// 8 · Over time
+const ts = D.ts;
+CHARTS.push({
+  slug: "fares-over-time",
+  name: "The new fares arrived on 4 November",
+  about: "Lowest and highest Sumburgh to Edinburgh fare on sale, checked daily since 10 October. The change shows up 13 days before Loganair's announcement.",
+  csv: [["check_day", "lowest_on_sale", "highest_on_sale"], ...ts],
+  svg: () => frame(
+    "The new fares were on sale 13 days before the announcement",
+    ["Lowest and highest one-way fare on sale, Sumburgh to Edinburgh, at the last check each day"],
+    y0 => {
+      const x0 = PAD + 70, x1 = W - PAD - 150, h = 440, lo = 100, hi = 420;
+      const day = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+      const dA = day(ts[0][0]), dB = day(ts[ts.length - 1][0]);
+      const sx = s => x0 + (day(s) - dA) / (dB - dA) * (x1 - x0);
+      const sy = v => y0 + h - (v - lo) / (hi - lo) * h;
+      let s = yAxis(x0, x1, sy, [100, 200, 300, 400]);
+      for (const [d, lab] of [["2026-10-10", "10 Oct"], ["2026-11-01", "1 Nov"], ["2026-12-01", "1 Dec"]])
+        s += t(sx(d), y0 + h + 32, lab, { size: 18, fill: C.ink3, anchor: "middle" });
+      for (const [d, lab, side] of [["2026-11-04", "4 Nov: new fares appear", -1], ["2026-11-17", "17 Nov: Loganair announces", 1]]) {
+        s += line(sx(d), y0 - 6, sx(d), y0 + h, C.ink3, 1.5, `stroke-dasharray="5 5"`);
+        s += t(sx(d) + 8 * side, y0 + 14, lab, { size: 18, fill: C.ink2, weight: 600, anchor: side < 0 ? "end" : "start" });
+      }
+      const step = i => ts.map((r, j) => (j ? `H${sx(r[0])}V${sy(r[i])}` : `M${sx(r[0])},${sy(r[i])}`)).join("");
+      s += `<path d="${step(2)}" fill="none" stroke="${C.blue}" stroke-width="4" stroke-linejoin="round"/>`;
+      s += `<path d="${step(1)}" fill="none" stroke="${C.orange}" stroke-width="4" stroke-linejoin="round"/>`;
+      const last = ts[ts.length - 1];
+      s += t(x1 + 14, sy(last[2]) + 7, `Highest ${gbp0(last[2])}`, { size: 20, fill: C.ink, weight: 600 });
+      s += t(x1 + 14, sy(last[1]) + 7, `Lowest ${gbp0(last[1])}`, { size: 20, fill: C.ink, weight: 600 });
+      s += t(x0 + 10, sy(ts[0][2]) - 14, `Highest ${gbp0(ts[0][2])}`, { size: 18, fill: C.ink2 });
+      s += t(x0 + 10, sy(ts[0][1]) + 30, `Lowest ${gbp0(ts[0][1])}`, { size: 18, fill: C.ink2 });
+      return [s, h + 40];
+    },
+    [`Across every date on sale, up to 330 days ahead. The old lowest fare lingered on a few dates until 8 November while the new fares reached them.`,
+     `The highest briefly showed £369.99 on some dates in mid-November.`]
+  ),
+});
+
+// 9 · The whole calendar, before and now
+CHARTS.push({
+  slug: "fare-calendar-before-and-now",
+  name: "The whole year, before and now",
+  about: "The cheapest fare for every day on sale, Sumburgh to Edinburgh, as the calendar stood on 4 November and as it stands now. Busier than the others; best online or full width.",
+  csv: (() => {
+    const m = new Map();
+    for (const [d, p] of D.cb) m.set(d, [p, ""]);
+    for (const [d, p] of D.cn) m.set(d, [(m.get(d) || [""])[0], p]);
+    return [["flight_date", "fare_on_sale_4_nov", "fare_on_sale_now"], ...[...m].sort().map(([d, v]) => [d, ...v])];
+  })(),
+  svg: () => frame(
+    "A year of Edinburgh fares, before and after",
+    ["Cheapest one-way fare for each day of travel, Sumburgh to Edinburgh, as on sale on two dates"],
+    y0 => {
+      const x0 = PAD + 70, x1 = W - PAD, h = 440, lo = 100, hi = 420;
+      const day = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+      const all = [...D.cb, ...D.cn].map(r => day(r[0]));
+      const dA = Math.min(...all), dB = Math.max(...all);
+      const sx = s => x0 + (day(s) - dA) / (dB - dA) * (x1 - x0);
+      const sy = v => y0 + 40 + h - (v - lo) / (hi - lo) * h;
+      let s = legendDot(x0, y0 + 4, C.before, "On sale on 4 Nov, before the change") + legendDot(x0 + 420, y0 + 4, C.blue, `On sale on ${NOW_SHORT}`);
+      s += yAxis(x0, x1, sy, [100, 200, 300, 400]);
+      for (let y = 2026, m = 11; y < 2028; m === 12 ? (m = 1, y++) : m++) {
+        const d = `${y}-${String(m).padStart(2, "0")}-01`;
+        if (day(d) < dA || day(d) > dB) continue;
+        s += line(sx(d), sy(lo), sx(d), sy(lo) + 8, C.axis, 1.5);
+        s += t(sx(d) + 4, sy(lo) + 30, MON[m - 1] + (m === 1 || d === "2026-11-01" ? ` ${y}` : ""), { size: 16, fill: C.ink3 });
+      }
+      const path = rows => rows.map((r, j) => `${j ? "L" : "M"}${sx(r[0]).toFixed(1)},${sy(r[1]).toFixed(1)}`).join("");
+      s += `<path d="${path(D.cb)}" fill="none" stroke="${C.before}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      s += `<path d="${path(D.cn)}" fill="none" stroke="${C.blue}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      s += line(x0, sy(149.99), x1, sy(149.99), C.ink3, 1.5, `stroke-dasharray="3 5"`);
+      s += t(x1, sy(149.99) + 26, "£149.99, the old lowest fare", { size: 17, fill: C.ink2, anchor: "end" });
+      return [s, 40 + h + 38];
+    },
+    `Before: the calendar at 11:31 GMT on 4 November 2026. Now: ${NOW_LONG}. Each point is the cheapest fare on that day, not a particular flight.`
+  ),
+});
+
+// ---- render and downloads ----
+const host = document.getElementById("charts");
+document.getElementById("now-label").textContent = NOW.slice(11, 16) + " GMT on " + NOW_LONG;
+
+function save(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function png(svgText, name, scale = 2) {
+  const img = new Image();
+  const w = +svgText.match(/width="(\d+)"/)[1], h = +svgText.match(/height="(\d+)"/)[1];
+  img.onload = () => {
+    const cv = document.createElement("canvas");
+    cv.width = w * scale; cv.height = h * scale;
+    const cx = cv.getContext("2d");
+    cx.scale(scale, scale); cx.drawImage(img, 0, 0, w, h);
+    cv.toBlob(b => save(b, name), "image/png");
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+}
+const csvText = rows => rows.map(r => r.map(v => /[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(",")).join("\n") + "\n";
+
+CHARTS.forEach((c, i) => {
+  const svg = c.svg(), base = `loganair-${i + 1}-${c.slug}`;
+  const card = document.createElement("section");
+  card.className = "card";
+  card.id = c.slug;
+  card.innerHTML = `<div class="num">Chart ${i + 1}</div><h2>${esc(c.name)}</h2><p class="muted">${esc(c.about)}</p>
+    <div class="art">${svg}</div>
+    <div class="bar"><button class="primary" data-k="png">Download PNG</button><button data-k="svg">SVG</button><button data-k="csv">Data (CSV)</button></div>`;
+  card.querySelector('[data-k="png"]').onclick = () => png(svg, base + ".png");
+  card.querySelector('[data-k="svg"]').onclick = () => save(new Blob([svg], { type: "image/svg+xml" }), base + ".svg");
+  card.querySelector('[data-k="csv"]').onclick = () => save(new Blob([csvText(c.csv)], { type: "text/csv" }), base + ".csv");
+  host.appendChild(card);
+});
+</script>
+</body>
+</html>
