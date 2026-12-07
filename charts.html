@@ -59,6 +59,7 @@ li { margin-bottom: 6px; }
   <a class="back" href="index.html">← Shetland fare watch</a>
   <h1>Charts on the November fare change</h1>
   <p class="sub">Nine charts drawn from Loganair's own fare calendar, ready to drop into an article. Each one carries its own title and source line. Download it as a PNG (2400 pixels wide), as an SVG for editing, or as the figures in a CSV to redraw in your own style.</p>
+  <p class="sub">For the data, questions or a chart that isn't here, email James Stewart at <a href="mailto:james@jastewart.co.uk">james@jastewart.co.uk</a>.</p>
 
   <section class="card">
     <h2>Before you use one</h2>
@@ -88,6 +89,7 @@ const W = 1200;
 const PAD = 56;
 const NAMES = { LSI: "Sumburgh", EDI: "Edinburgh", GLA: "Glasgow", ABZ: "Aberdeen" };
 const routeName = r => `${NAMES[r.o]} to ${NAMES[r.d]}`;
+const CONTACT = `Data and analysis: James Stewart, james@jastewart.co.uk`;
 const SOURCE = `Source: Loganair website fare calendar, recorded by Shetland fare watch (James Stewart). Cheapest one-way fare per person on each day.`;
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -115,6 +117,8 @@ function frame(title, subtitle, plot, note) {
   y += 30;
   for (const s of [].concat(note || [])) { out += t(PAD, y, s, { size: 17, fill: C.ink3 }); y += 24; }
   out += t(PAD, y, SOURCE, { size: 17, fill: C.ink3 });
+  y += 24;
+  out += t(PAD, y, CONTACT, { size: 17, fill: C.ink2, weight: 600 });
   const H = y + 34;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family='${FONT}'>` +
     `<rect width="${W}" height="${H}" fill="${C.bg}"/>${out}</svg>`;
