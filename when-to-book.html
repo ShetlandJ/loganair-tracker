@@ -64,6 +64,8 @@ p { margin: 0 0 12px; }
 .sub { color: var(--text-2); margin-bottom: 20px; }
 .muted { color: var(--text-3); font-size: 14px; }
 .back { font-size: 14px; margin: 0 0 12px; }
+ul.more { list-style: none; padding: 0; margin: 8px 0 0; }
+ul.more li:last-child { margin-bottom: 0; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -172,6 +174,15 @@ li { margin-bottom: 6px; }
         <li>Prices are per person, one way. ADS fares are tracked separately, and some dates have a full fare on sale with no ADS fare.</li>
       </ul>
     </details>
+  </section>
+
+  <section class="card">
+    <h2>More from this data</h2>
+    <ul class="more">
+      <li><a href="index.html">Today's fares</a><span class="muted"> · the cheapest fare on every date, and every price change logged</span></li>
+      <li><a href="fare-change.html">The November fare change</a><span class="muted"> · Loganair cut its highest fares and raised its lowest</span></li>
+      <li><a href="loganair-data.html">How the data is collected</a><span class="muted"> · method, checks and the data files</span></li>
+    </ul>
   </section>
 
   <p class="muted" id="updated"></p>
