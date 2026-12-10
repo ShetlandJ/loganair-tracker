@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shetland Fare Watch</title>
-<meta name="description" content="Tracking the cheapest Loganair fares from Sumburgh over time.">
+<meta name="description" content="Loganair's cheapest fares between Sumburgh and Aberdeen, Edinburgh and Glasgow, checked several times a day since October 2026, and what they show about the November fare change.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shetland fare watch">
+<meta property="og:description" content="Loganair's cheapest fares between Sumburgh and Aberdeen, Edinburgh and Glasgow, checked several times a day since October 2026.">
+<meta property="og:url" content="https://shetlandj.github.io/loganair-tracker/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shetlandj.github.io/loganair-tracker/">
 <style>
 :root {
   color-scheme: light;
@@ -101,6 +107,12 @@ ul { padding-left: 20px; margin: 0 0 12px; }
 li { margin-bottom: 6px; }
 ul.more { list-style: none; padding: 0; margin: 8px 0 0; }
 ul.more li:last-child { margin-bottom: 0; }
+.elsewhere { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 15px; color: var(--text-2); margin: -8px 0 20px; }
+.elsewhere a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.elsewhere a:hover { text-decoration: underline; }
+.elsewhere svg { width: 16px; height: 16px; flex: none; }
+ul.findings { padding-left: 20px; margin: 8px 0 12px; }
+ul.findings li { margin-bottom: 10px; }
 @media (max-width: 480px) {
   h1 { font-size: 23px; }
   .hero .num { font-size: 28px; }
@@ -111,17 +123,30 @@ ul.more li:last-child { margin-bottom: 0; }
 <body>
 <main>
   <h1>Shetland fare watch</h1>
-  <p class="sub">Loganair's cheapest available fare for every day over the next eleven months, checked a few times a day. Every price change gets logged, so over time this shows exactly when cheap fares disappear.</p>
+  <p class="sub">An independent record of Loganair's fares between Sumburgh and Aberdeen, Edinburgh and Glasgow. Since 10 October 2026 the cheapest fare on sale for every day over the next eleven months has been read from Loganair's own website several times a day, and every price change logged. That shows when cheap fares disappear, and what changed when Loganair revised its fares in November.</p>
   <p class="sub">Run by James Stewart. For the data or questions, email <a href="mailto:james@jastewart.co.uk">james@jastewart.co.uk</a>.</p>
+  <p class="elsewhere">
+    <a href="https://www.instagram.com/shetlandjames/" rel="me noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>@shetlandjames</a>
+    <span>Other work: <a href="https://shetlandhistory.com/">Shetland Political History</a></span>
+  </p>
 
   <section class="card">
-    <h2>More from this data</h2>
+    <h2>What the November fare change did</h2>
+    <p class="muted">From the data to 25 November 2026. Fares are the cheapest one-way fare on sale for the whole day.</p>
+    <ul class="findings">
+      <li><strong>The highest fares came down.</strong> On Edinburgh and Glasgow the top fare fell from about £386 to £300 one way, 22% lower, as Loganair said.</li>
+      <li><strong>At the same time the cheapest fares went up, on all six routes,</strong> by £3 to £22. The £149.99 fare from Sumburgh to Edinburgh, the price on 153 dates before the change, was on none afterwards.</li>
+      <li><strong>Aberdeen saw little of the cut.</strong> Of 98 Aberdeen flight dates in the following 60 days, 78 got dearer, typically by £5 to £7.</li>
+      <li><strong>The new fares were on sale from 4 November,</strong> 13 days before Loganair announced them.</li>
+    </ul>
     <ul class="more">
+      <li><a href="fare-change.html">The November fare change in full</a><span class="muted"> · the figures, Loganair's response and what the data can't show</span></li>
       <li><a href="when-to-book.html">When to book</a><span class="muted"> · how fares rise as the flight gets closer, and which days cost more</span></li>
-      <li><a href="fare-change.html">The November fare change</a><span class="muted"> · Loganair cut its highest fares and raised its lowest</span></li>
       <li><a href="loganair-data.html">How the data is collected</a><span class="muted"> · method, checks and the data files</span></li>
     </ul>
   </section>
+
+  <h2 style="margin: 24px 0 10px">Today's fares</h2>
 
   <div class="tabs" role="group" aria-label="Route">
     <button data-route="EDIGLA" aria-pressed="true">Edinburgh or Glasgow</button>
@@ -171,7 +196,7 @@ ul.more li:last-child { margin-bottom: 0; }
       <li><strong>It sells out:</strong> busy days (Fridays, Sundays, Christmas) lose the cheap steps early.</li>
       <li><strong>The calendar says so:</strong> cheap steps close at fixed points before departure whether or not the plane is full. That's how a flight a third full can have only the top fare left.</li>
     </ul>
-    <p>This is standard airline "revenue management": late bookers tend to be people who have to travel and will pay anyway. Collecting data over the coming weeks will show exactly when each step closes.</p>
+    <p>This is standard airline "revenue management": late bookers tend to be people who have to travel and will pay anyway. <a href="when-to-book.html">When to book</a> shows how fares typically rise as each flight gets closer.</p>
     <details>
       <summary>Caveats</summary>
       <ul style="margin-top:8px">
