@@ -11021,3 +11021,10 @@ snapshot_utc,origin,dest,flight_date,days_out,price,status
 2026-12-24T15:54:08+00:00,ABZ,LSI,2027-01-20,27,144.74,flight-has-price
 2026-12-24T15:54:08+00:00,ABZ,LSI,2027-01-21,28,129.24,flight-has-price
 2026-12-24T15:54:08+00:00,ABZ,LSI,2027-02-04,42,101.74,flight-has-price
+2026-12-25T01:45:02+00:00,LSI,EDI,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,EDI,LSI,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,LSI,GLA,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,GLA,LSI,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,LSI,ABZ,2027-10-07,286,87.65,flight-has-price
+2026-12-25T01:45:02+00:00,LSI,ABZ,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,ABZ,LSI,2027-11-20,330,,flight-not-available

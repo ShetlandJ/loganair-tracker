@@ -11605,3 +11605,12 @@ snapshot_utc,origin,dest,flight_date,days_out,price,status
 2026-12-24T21:29:00+00:00,LSI,EDI,2027-01-21,28,,flight-no-price
 2026-12-24T21:29:00+00:00,EDI,LSI,2027-01-21,28,,flight-no-price
 2026-12-24T21:29:00+00:00,EDI,LSI,2027-02-21,59,275.99,flight-has-price
+2026-12-25T01:45:02+00:00,LSI,EDI,2027-01-21,27,240.99,flight-has-price
+2026-12-25T01:45:02+00:00,LSI,EDI,2027-05-19,145,222.99,flight-has-price
+2026-12-25T01:45:02+00:00,LSI,EDI,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,EDI,LSI,2027-01-21,27,251.99,flight-has-price
+2026-12-25T01:45:02+00:00,EDI,LSI,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,LSI,GLA,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,GLA,LSI,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,LSI,ABZ,2027-11-20,330,,flight-not-available
+2026-12-25T01:45:02+00:00,ABZ,LSI,2027-11-20,330,,flight-not-available
