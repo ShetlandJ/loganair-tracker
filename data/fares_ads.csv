@@ -11070,3 +11070,17 @@ snapshot_utc,origin,dest,flight_date,days_out,price,status
 2026-12-26T02:37:09+00:00,GLA,LSI,2027-11-21,330,,flight-not-available
 2026-12-26T02:37:09+00:00,LSI,ABZ,2027-11-21,330,,flight-not-available
 2026-12-26T02:37:09+00:00,ABZ,LSI,2027-11-21,330,,flight-not-available
+2026-12-26T09:01:26+00:00,LSI,EDI,2027-01-05,10,,flight-no-price
+2026-12-26T09:01:26+00:00,LSI,EDI,2027-01-30,35,,flight-no-price
+2026-12-26T09:01:26+00:00,LSI,EDI,2027-02-06,42,,flight-no-price
+2026-12-26T09:01:26+00:00,EDI,LSI,2027-01-16,21,,flight-no-price
+2026-12-26T09:01:26+00:00,EDI,LSI,2027-01-23,28,,flight-no-price
+2026-12-26T09:01:26+00:00,EDI,LSI,2027-01-30,35,,flight-no-price
+2026-12-26T09:01:26+00:00,EDI,LSI,2027-02-06,42,,flight-no-price
+2026-12-26T09:01:26+00:00,LSI,GLA,2027-01-09,14,,flight-no-price
+2026-12-26T09:01:26+00:00,GLA,LSI,2027-01-09,14,,flight-no-price
+2026-12-26T09:01:26+00:00,GLA,LSI,2027-01-16,21,,flight-no-price
+2026-12-26T09:01:26+00:00,LSI,ABZ,2027-01-05,10,,flight-no-price
+2026-12-26T09:01:26+00:00,ABZ,LSI,2027-01-09,14,,flight-no-price
+2026-12-26T09:01:26+00:00,ABZ,LSI,2027-01-16,21,,flight-no-price
+2026-12-26T09:01:26+00:00,ABZ,LSI,2027-03-01,65,,flight-no-price
